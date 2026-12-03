@@ -7,7 +7,6 @@
       --ink: #f0f2f5;
       --paper: #0d1117;
       --line: rgba(240, 242, 245, 0.24);
-      --arc: rgba(240, 242, 245, 0.16);
     }
 
     /* Sequential chronophotographic wave across the 5 full-body scenes (crisp 4.0s loop) */
@@ -29,17 +28,6 @@
     .tip-echo-1 { animation: echoFade1 4.0s ease-in-out infinite; }
     .tip-echo-2 { animation: echoFade2 4.0s ease-in-out infinite; }
     .tip-echo-3 { animation: echoFade3 4.0s ease-in-out infinite; }
-
-    /* Subtle translucent film light band gliding horizontally across the frieze */
-    .light-veil {
-      animation: veilGlide 4.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-    }
-
-    /* Delicate dash drift on the motion-study trajectory arc */
-    .motion-arc {
-      stroke-dasharray: 4 7;
-      animation: arcFlow 7s linear infinite;
-    }
 
     @keyframes wave1 {
       0%         { opacity: 0.14; transform: translateX(-7px); }
@@ -88,18 +76,6 @@
       86%, 100%  { opacity: 0.12; }
     }
 
-    @keyframes veilGlide {
-      0%   { transform: translateX(-160px); opacity: 0; }
-      10%  { opacity: 1; }
-      88%  { opacity: 1; }
-      100% { transform: translateX(920px); opacity: 0; }
-    }
-
-    @keyframes arcFlow {
-      from { stroke-dashoffset: 0; }
-      to   { stroke-dashoffset: -110; }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .scene-1 { opacity: 0.18; }
@@ -114,12 +90,6 @@
     <clipPath id="stageClip">
       <rect x="6" y="6" width="828" height="248" rx="14" />
     </clipPath>
-
-    <linearGradient id="veilGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="var(--ink)" stop-opacity="0" />
-      <stop offset="50%" stop-color="var(--ink)" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="var(--ink)" stop-opacity="0" />
-    </linearGradient>
 
     <!-- Reusable Iconic Black Bowler Hat (Bombín), centered at brim (0, 0) -->
     <g id="bowler">
@@ -284,12 +254,6 @@
   <rect x="6" y="6" width="828" height="248" rx="14" fill="var(--bg)" stroke="var(--frame)" stroke-width="1" />
 
   <g clip-path="url(#stageClip)">
-    <!-- Subtle gliding translucent film spotlight -->
-    <rect class="light-veil" x="0" y="6" width="150" height="248" fill="url(#veilGrad)" />
-
-    <!-- Delicate chronophotographic trajectory arc connecting the bowler hat path -->
-    <path class="motion-arc" d="M 118 46 Q 194 38 270 46 T 420 45 Q 515 16 618 32 Q 676 38 725 46" fill="none" stroke="var(--arc)" stroke-width="1.2" />
-
     <!-- Fine minimalist horizon line -->
     <line x1="44" y1="228" x2="796" y2="228" stroke="var(--line)" stroke-width="1" />
 

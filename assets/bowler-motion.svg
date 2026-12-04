@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-label="Black and white chronophotographic animation of an elongated man in a black bowler hat tipping his hat across translucent motion scenes">
-  <title>Black Bowler Hat — Translucent Motion Study</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-label="Fifty-second minimalist chronophotographic and articulated animation of a day in the life of a gentleman in a black bowler hat: tipping his hat, coding an idea and standing up calmly, walking and playing stick-fetch with his dog, training boxing and Muay Thai combinations on a heavy bag at the gym, and watching the sunset from behind beside his dog">
+  <title>Black Bowler Hat — A Day in Motion (50s)</title>
   <style>
     :root {
       --bg: #0d1117;
@@ -7,77 +7,737 @@
       --ink: #f0f2f5;
       --paper: #0d1117;
       --line: rgba(240, 242, 245, 0.24);
+      --muted: rgba(240, 242, 245, 0.45);
     }
 
-    /* Sequential chronophotographic wave across the 5 full-body scenes (crisp 4.0s loop) */
-    .scene-1 { animation: wave1 4.0s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
-    .scene-2 { animation: wave2 4.0s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
-    .scene-3 { animation: wave3 4.0s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
-    .scene-4 { animation: wave4 4.0s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
-    .scene-5 { animation: wave5 4.0s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+    /* =====================================================================
+       MASTER 50.0s CONTINUOUS TIMELINE (1% = 0.50s)
+       Act 1 ( 0.0% -  9.0%): Original 5-step chronophotographic bowler tip
+       Act 2 ( 8.8% - 15.0%): Solo floating bowler hat #1 -> desk reveal
+       Act 3 (13.6% - 34.4%): Centered coding + idea bubble + calm stand up
+       Act 4 (34.0% - 39.6%): Solo floating bowler hat #2 -> dog walk reveal
+       Act 5 (38.2% - 55.2%): Smooth walk + stick fetch with real dog
+       Act 6 (54.8% - 60.4%): Solo floating bowler hat #3 -> Muay Thai gym
+       Act 7 (59.0% - 78.0%): 60fps articulated boxing + Muay Thai combo
+       Act 8 (77.6% - 83.2%): Solo floating bowler hat #4 -> sunset overlook
+       Act 9 (81.8% -100.0%): Watching the sunset from behind with his dog
+       ===================================================================== */
 
-    /* Trailing translucent onion-skin echoes within each scene */
+    /* ---- ACT VISIBILITY ENVELOPES ---- */
+    .act-1 { animation: envAct1 50s ease-in-out infinite; }
+    .act-2 { animation: envAct2 50s ease-in-out infinite; }
+    .act-3 { animation: envAct3 50s ease-in-out infinite; }
+    .act-4 { animation: envAct4 50s ease-in-out infinite; }
+    .act-5 { animation: envAct5 50s ease-in-out infinite; }
+    .act-6 { animation: envAct6 50s ease-in-out infinite; }
+    .act-7 { animation: envAct7 50s ease-in-out infinite; }
+    .act-8 { animation: envAct8 50s ease-in-out infinite; }
+    .act-9 { animation: envAct9 50s ease-in-out infinite; }
+
+    @keyframes envAct1 { 0% { opacity: 0; } 1.0%, 7.6% { opacity: 1; } 9.0%, 100% { opacity: 0; } }
+    @keyframes envAct2 { 0%, 8.8% { opacity: 0; } 10.0%, 14.4% { opacity: 1; } 15.0%, 100% { opacity: 0; } }
+    @keyframes envAct3 { 0%, 13.6% { opacity: 0; } 15.0%, 33.0% { opacity: 1; } 34.4%, 100% { opacity: 0; } }
+    @keyframes envAct4 { 0%, 34.0% { opacity: 0; } 35.2%, 39.0% { opacity: 1; } 39.6%, 100% { opacity: 0; } }
+    @keyframes envAct5 { 0%, 38.2% { opacity: 0; } 39.6%, 53.8% { opacity: 1; } 55.2%, 100% { opacity: 0; } }
+    @keyframes envAct6 { 0%, 54.8% { opacity: 0; } 56.0%, 59.8% { opacity: 1; } 60.4%, 100% { opacity: 0; } }
+    @keyframes envAct7 { 0%, 59.0% { opacity: 0; } 60.4%, 76.6% { opacity: 1; } 78.0%, 100% { opacity: 0; } }
+    @keyframes envAct8 { 0%, 77.6% { opacity: 0; } 78.8%, 82.6% { opacity: 1; } 83.2%, 100% { opacity: 0; } }
+    @keyframes envAct9 { 0%, 81.8% { opacity: 0; } 83.2%, 98.4% { opacity: 1; } 99.8%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       SHARED SUB-CYCLES (All periods divide 50.0s evenly -> zero drift!)
+       ===================================================================== */
+    .type-a { animation: fastA 0.25s steps(1, end) infinite; }
+    .type-b { animation: fastB 0.25s steps(1, end) infinite; }
+    @keyframes fastA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes fastB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+    .beat-a { animation: beatA 0.5s steps(1, end) infinite; }
+    .beat-b { animation: beatB 0.5s steps(1, end) infinite; }
+    @keyframes beatA { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes beatB { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+    /* =====================================================================
+       ACT 1: ORIGINAL 5-STEP CHRONOPHOTOGRAPHIC BOWLER TIP (0% - 9.0%)
+       ===================================================================== */
+    .scene-1 { animation: wave1 50s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+    .scene-2 { animation: wave2 50s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+    .scene-3 { animation: wave3 50s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+    .scene-4 { animation: wave4 50s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+    .scene-5 { animation: wave5 50s cubic-bezier(0.42, 0, 0.28, 1) infinite; }
+
     .ghost-near { opacity: 0.26; }
     .ghost-far  { opacity: 0.11; }
 
-    /* Climax hat-lift micro-motion in Scene 4 */
     .tip-bowler-arm {
       transform-origin: 14.5px 88px;
-      animation: liftSweep 4.0s cubic-bezier(0.34, 1.25, 0.64, 1) infinite;
+      animation: liftSweep 50s cubic-bezier(0.34, 1.25, 0.64, 1) infinite;
     }
-    .tip-echo-1 { animation: echoFade1 4.0s ease-in-out infinite; }
-    .tip-echo-2 { animation: echoFade2 4.0s ease-in-out infinite; }
-    .tip-echo-3 { animation: echoFade3 4.0s ease-in-out infinite; }
+    .tip-echo-1 { animation: echoFade1 50s ease-in-out infinite; }
+    .tip-echo-2 { animation: echoFade2 50s ease-in-out infinite; }
+    .tip-echo-3 { animation: echoFade3 50s ease-in-out infinite; }
 
-    @keyframes wave1 {
-      0%         { opacity: 0.14; transform: translateX(-7px); }
-      7%, 16%    { opacity: 0.98; transform: translateX(0px); }
-      28%, 100%  { opacity: 0.14; transform: translateX(4px); }
+    @keyframes wave1 { 0% { opacity: 0.14; transform: translateX(-7px); } 0.6%, 1.3% { opacity: 0.98; transform: translateX(0px); } 2.4%, 100% { opacity: 0.14; transform: translateX(4px); } }
+    @keyframes wave2 { 0%, 1.2% { opacity: 0.14; transform: translateX(-7px); } 1.9%, 2.7% { opacity: 0.98; transform: translateX(0px); } 3.7%, 100% { opacity: 0.14; transform: translateX(4px); } }
+    @keyframes wave3 { 0%, 2.5% { opacity: 0.14; transform: translateX(-6px); } 3.3%, 4.1% { opacity: 0.98; transform: translateX(0px); } 5.1%, 100% { opacity: 0.15; transform: translateX(3px); } }
+    @keyframes wave4 { 0%, 3.9% { opacity: 0.16; transform: translateX(-5px); } 4.7%, 6.1% { opacity: 1.00; transform: translateX(0px); } 7.1%, 100% { opacity: 0.16; transform: translateX(3px); } }
+    @keyframes wave5 { 0%, 5.9% { opacity: 0.14; transform: translateX(-7px); } 6.7%, 7.6% { opacity: 0.98; transform: translateX(0px); } 8.5%, 100% { opacity: 0.14; transform: translateX(6px); } }
+    @keyframes liftSweep { 0%, 3.9% { transform: rotate(-12deg); } 4.9%, 6.1% { transform: rotate(3deg); } 7.1%, 100% { transform: rotate(-8deg); } }
+    @keyframes echoFade1 { 0%, 4.0% { opacity: 0.10; } 4.8%, 6.0% { opacity: 0.18; } 7.0%, 100% { opacity: 0.08; } }
+    @keyframes echoFade2 { 0%, 4.2% { opacity: 0.12; } 5.0%, 6.1% { opacity: 0.30; } 7.2%, 100% { opacity: 0.10; } }
+    @keyframes echoFade3 { 0%, 4.4% { opacity: 0.14; } 5.2%, 6.2% { opacity: 0.48; } 7.3%, 100% { opacity: 0.12; } }
+
+    /* =====================================================================
+       ACT 2: SOLO FLOATING BOWLER HAT #1 (8.8% - 15.0%) -> (380, 82.5)
+       ===================================================================== */
+    .float-hat-2    { animation: hatFloat2 50s ease-in-out infinite; }
+    .float-hat-2-e1 { animation: hat2Echo1 50s ease-in-out infinite; }
+    .float-hat-2-e2 { animation: hat2Echo2 50s ease-in-out infinite; }
+    .float-hat-2-sh { animation: hat2Shadow 50s ease-in-out infinite; }
+
+    @keyframes hatFloat2 {
+      0%, 9.2%    { transform: translate(0px, 5px) rotate(-2deg); }
+      11.0%       { transform: translate(0px, -7px) rotate(3deg); }
+      12.3%       { transform: translate(0px, 2px) rotate(-2deg); }
+      14.1%, 100% { transform: translate(-40px, -21.5px) rotate(0deg); }
     }
-    @keyframes wave2 {
-      0%, 14%    { opacity: 0.14; transform: translateX(-7px); }
-      23%, 32%   { opacity: 0.98; transform: translateX(0px); }
-      44%, 100%  { opacity: 0.14; transform: translateX(4px); }
-    }
-    @keyframes wave3 {
-      0%, 30%    { opacity: 0.14; transform: translateX(-6px); }
-      39%, 48%   { opacity: 0.98; transform: translateX(0px); }
-      60%, 100%  { opacity: 0.15; transform: translateX(3px); }
-    }
-    @keyframes wave4 {
-      0%, 46%    { opacity: 0.16; transform: translateX(-5px); }
-      56%, 72%   { opacity: 1.00; transform: translateX(0px); }
-      84%, 100%  { opacity: 0.16; transform: translateX(3px); }
-    }
-    @keyframes wave5 {
-      0%, 70%    { opacity: 0.14; transform: translateX(-7px); }
-      79%, 89%   { opacity: 0.98; transform: translateX(0px); }
-      99%, 100%  { opacity: 0.14; transform: translateX(6px); }
+    @keyframes hat2Echo1  { 0%, 9.3% { opacity: 0; transform: translate(0px, 4px); } 10.6%, 12.4% { opacity: 0.24; transform: translate(0px, 0px); } 13.5%, 100% { opacity: 0; transform: translate(-10px, -4px); } }
+    @keyframes hat2Echo2  { 0%, 9.5% { opacity: 0; transform: translate(0px, 6px); } 10.8%, 12.2% { opacity: 0.11; transform: translate(0px, 0px); } 13.2%, 100% { opacity: 0; transform: translate(-16px, -6px); } }
+    @keyframes hat2Shadow { 0%, 9.2% { opacity: 0; } 10.6%, 12.5% { opacity: 0.14; } 13.7%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       ACT 3: CENTERED CODING + IDEA BUBBLE + CALM STAND UP (13.6% - 34.4%)
+       ===================================================================== */
+    .cel-3-1 { animation: cel31 50s steps(1, end) infinite; }
+    .cel-3-2 { animation: cel32 50s steps(1, end) infinite; }
+    .cel-3-3 { animation: cel33 50s steps(1, end) infinite; }
+    .cel-3-4 { animation: cel34 50s steps(1, end) infinite; }
+    .cel-3-5 { animation: cel35 50s steps(1, end) infinite; }
+    .cel-3-6 { animation: cel36 50s steps(1, end) infinite; }
+    .cel-3-7 { animation: cel37 50s steps(1, end) infinite; }
+    .cel-3-8 { animation: cel38 50s steps(1, end) infinite; }
+    .cel-3-9 { animation: cel39 50s steps(1, end) infinite; }
+
+    @keyframes cel31 { 0%, 13.59% { opacity: 0; } 13.6%, 15.99% { opacity: 1; } 16.0%, 100% { opacity: 0; } }
+    @keyframes cel32 { 0%, 15.99% { opacity: 0; } 16.0%, 18.69% { opacity: 1; } 18.7%, 100% { opacity: 0; } }
+    @keyframes cel33 { 0%, 18.69% { opacity: 0; } 18.7%, 20.99% { opacity: 1; } 21.0%, 100% { opacity: 0; } }
+    @keyframes cel34 { 0%, 20.99% { opacity: 0; } 21.0%, 23.29% { opacity: 1; } 23.3%, 100% { opacity: 0; } }
+    @keyframes cel35 { 0%, 23.29% { opacity: 0; } 23.3%, 25.19% { opacity: 1; } 25.2%, 100% { opacity: 0; } }
+    @keyframes cel36 { 0%, 25.19% { opacity: 0; } 25.2%, 27.69% { opacity: 1; } 27.7%, 100% { opacity: 0; } }
+    @keyframes cel37 { 0%, 27.69% { opacity: 0; } 27.7%, 29.79% { opacity: 1; } 29.8%, 100% { opacity: 0; } }
+    /* Calmly stands up from desk (no kick!) and adjusts hat ready to walk his dog */
+    @keyframes cel38 { 0%, 29.79% { opacity: 0; } 29.8%, 31.19% { opacity: 1; } 31.2%, 100% { opacity: 0; } }
+    @keyframes cel39 { 0%, 31.19% { opacity: 0; } 31.2%, 100%   { opacity: 1; } }
+
+    /* Chair tilts softly in Cel 3.5, then slides neatly back a touch when he stands up calmly */
+    .chair-motion { animation: chairCalm 50s cubic-bezier(0.25, 0.8, 0.3, 1) infinite; }
+    @keyframes chairCalm {
+      0%, 23.1%   { transform: translate(0px, 0px) rotate(0deg); }
+      23.5%, 25.0%{ transform: translate(-2px, 0px) rotate(-8deg); }
+      25.4%, 29.7%{ transform: translate(0px, 0px) rotate(0deg); }
+      31.2%, 100% { transform: translate(-18px, 0px) rotate(0deg); }
     }
 
-    @keyframes liftSweep {
-      0%, 46%    { transform: rotate(-12deg); }
-      58%, 72%   { transform: rotate(3deg); }
-      84%, 100%  { transform: rotate(-8deg); }
+    .idea-bubble { animation: ideaPop 50s cubic-bezier(0.34, 1.45, 0.64, 1) infinite; }
+    .idea-rays   { animation: raysPulse 1.0s ease-in-out infinite; }
+    @keyframes ideaPop {
+      0%, 25.0%   { opacity: 0; transform: scale(0.25) translateY(10px); }
+      25.8%       { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      26.4%, 29.3%{ opacity: 1; transform: scale(1.00) translateY(0px); }
+      30.0%, 100% { opacity: 0; transform: scale(0.85) translateY(-6px); }
     }
-    @keyframes echoFade1 {
-      0%, 48%    { opacity: 0.10; }
-      57%, 71%   { opacity: 0.18; }
-      83%, 100%  { opacity: 0.08; }
+    @keyframes raysPulse { 0%, 100% { opacity: 0.55; transform: scale(0.92); } 50% { opacity: 1.00; transform: scale(1.10); } }
+
+    .screen-code  { animation: scrCode 50s steps(1, end) infinite; }
+    .screen-done  { animation: scrDone 50s steps(1, end) infinite; }
+    .steam-wisp   { animation: steamFade 50s ease-in-out infinite; }
+    .code-line-1  { animation: codePulse1 1.0s steps(1, end) infinite; }
+    .code-line-2  { animation: codePulse2 1.0s steps(1, end) infinite; }
+    .code-line-3  { animation: codePulse3 1.0s steps(1, end) infinite; }
+    .code-cursor  { animation: cursorBlink 0.5s steps(1, end) infinite; }
+
+    @keyframes scrCode    { 0%, 13.59% { opacity: 0; } 13.6%, 29.59% { opacity: 1; } 29.6%, 100% { opacity: 0; } }
+    @keyframes scrDone    { 0%, 29.59% { opacity: 0; } 29.6%, 100%   { opacity: 1; } }
+    @keyframes steamFade  { 0%, 14.0% { opacity: 0; transform: translateY(2px); } 16.0%, 32.5% { opacity: 0.48; transform: translateY(-2px); } 34.0%, 100% { opacity: 0; } }
+    @keyframes codePulse1 { 0%, 19% { opacity: 0.35; } 20%, 100% { opacity: 0.95; } }
+    @keyframes codePulse2 { 0%, 44% { opacity: 0.25; } 45%, 100% { opacity: 0.90; } }
+    @keyframes codePulse3 { 0%, 69% { opacity: 0.20; } 70%, 100% { opacity: 0.85; } }
+    @keyframes cursorBlink{ 0%, 49% { opacity: 1; }    50%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       ACT 4: SOLO FLOATING BOWLER HAT #2 (34.0% - 39.6%) -> (122, 54.5)
+       ===================================================================== */
+    .float-hat-4    { animation: hatFloat4 50s ease-in-out infinite; }
+    .float-hat-4-e1 { animation: hat4Echo1 50s ease-in-out infinite; }
+    .float-hat-4-e2 { animation: hat4Echo2 50s ease-in-out infinite; }
+    .float-hat-4-sh { animation: hat4Shadow 50s ease-in-out infinite; }
+
+    @keyframes hatFloat4 {
+      0%, 34.3%   { transform: translate(0px, 5px) rotate(-2deg); }
+      35.8%       { transform: translate(0px, -7px) rotate(3deg); }
+      37.0%       { transform: translate(0px, 2px) rotate(-2deg); }
+      38.7%, 100% { transform: translate(-298px, -49.5px) rotate(0deg); }
     }
-    @keyframes echoFade2 {
-      0%, 50%    { opacity: 0.12; }
-      59%, 73%   { opacity: 0.30; }
-      85%, 100%  { opacity: 0.10; }
-    }
-    @keyframes echoFade3 {
-      0%, 52%    { opacity: 0.14; }
-      61%, 74%   { opacity: 0.48; }
-      86%, 100%  { opacity: 0.12; }
+    @keyframes hat4Echo1  { 0%, 34.4% { opacity: 0; transform: translate(0px, 4px); } 35.5%, 37.1% { opacity: 0.24; transform: translate(0px, 0px); } 38.2%, 100% { opacity: 0; transform: translate(-18px, -4px); } }
+    @keyframes hat4Echo2  { 0%, 34.6% { opacity: 0; transform: translate(0px, 6px); } 35.7%, 36.9% { opacity: 0.11; transform: translate(0px, 0px); } 37.9%, 100% { opacity: 0; transform: translate(-28px, -6px); } }
+    @keyframes hat4Shadow { 0%, 34.3% { opacity: 0; } 35.5%, 37.2% { opacity: 0.14; } 38.4%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       ACT 5: SMOOTH WALK + STICK FETCH WITH HIS REAL DOG (38.2% - 55.2%)
+       ===================================================================== */
+    .man-walk-pos { animation: manWalkX 50s linear infinite; }
+    @keyframes manWalkX {
+      0%, 39.8%   { transform: translateX(120px); }
+      44.8%, 100% { transform: translateX(240px); }
     }
 
+    .cel-5-start { animation: cel5Start 50s steps(1, end) infinite; }
+    .cel-5-walk  { animation: cel5Walk 50s steps(1, end) infinite; }
+    .cel-5-wind  { animation: cel5Wind 50s steps(1, end) infinite; }
+    .cel-5-throw { animation: cel5Throw 50s steps(1, end) infinite; }
+    .cel-5-proud { animation: cel5Proud 50s steps(1, end) infinite; }
+
+    @keyframes cel5Start { 0%, 38.19% { opacity: 0; } 38.2%, 39.79% { opacity: 1; } 39.8%, 100% { opacity: 0; } }
+    @keyframes cel5Walk  { 0%, 39.79% { opacity: 0; } 39.8%, 44.79% { opacity: 1; } 44.8%, 100% { opacity: 0; } }
+    @keyframes cel5Wind  { 0%, 44.79% { opacity: 0; } 44.8%, 46.79% { opacity: 1; } 46.8%, 100% { opacity: 0; } }
+    @keyframes cel5Throw { 0%, 46.79% { opacity: 0; } 46.8%, 51.99% { opacity: 1; } 52.0%, 100% { opacity: 0; } }
+    @keyframes cel5Proud { 0%, 51.99% { opacity: 0; } 52.0%, 100%   { opacity: 1; } }
+
+    /* Silky 60fps articulated 1.25s stroll cycle (50s / 1.25s = 40 exact cycles!) */
+    .walk-bob         { animation: walkBob 1.25s ease-in-out infinite; }
+    .walk-thigh-front { animation: thighFront 1.25s ease-in-out infinite; }
+    .walk-shin-front  { animation: shinFront 1.25s ease-in-out infinite; }
+    .walk-thigh-back  { animation: thighBack 1.25s ease-in-out infinite; }
+    .walk-shin-back   { animation: shinBack 1.25s ease-in-out infinite; }
+    .walk-arm-front   { animation: armFront 1.25s ease-in-out infinite; }
+    .walk-arm-back    { animation: armBack 1.25s ease-in-out infinite; }
+
+    @keyframes walkBob    { 0%, 50%, 100% { transform: translateY(1.2px); } 25%, 75% { transform: translateY(-2.2px); } }
+    @keyframes thighFront { 0%, 100% { transform: rotate(-16deg); } 25% { transform: rotate(2deg); } 50% { transform: rotate(15deg); } 75% { transform: rotate(-10deg); } }
+    @keyframes shinFront  { 0%, 100% { transform: rotate(4deg); }   25% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } 75% { transform: rotate(28deg); } }
+    @keyframes thighBack  { 0%, 100% { transform: rotate(15deg); }  25% { transform: rotate(-10deg); } 50% { transform: rotate(-16deg); } 75% { transform: rotate(2deg); } }
+    @keyframes shinBack   { 0%, 100% { transform: rotate(14deg); }  25% { transform: rotate(28deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(0deg); } }
+    @keyframes armFront   { 0%, 100% { transform: rotate(-4deg); }  50% { transform: rotate(-25deg); } }
+    @keyframes armBack    { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(22deg); } }
+
+    .dog-motion        { animation: dogTrajectory 50s linear infinite; }
+    .dog-ground-shadow { animation: dogShadowMotion 50s linear infinite; }
+
+    @keyframes dogTrajectory {
+      0%, 39.8%   { transform: translate(-45px, 0px) rotate(0deg); }
+      44.8%       { transform: translate(90px, 0px) rotate(0deg); }
+      46.9%       { transform: translate(90px, 0px) rotate(0deg); }
+      49.2%       { transform: translate(260px, 0px) rotate(0deg); }
+      49.9%       { transform: translate(295px, -54px) rotate(-22deg); }
+      50.6%       { transform: translate(327px, -82px) rotate(-14deg); }
+      51.4%       { transform: translate(371px, -52px) rotate(14deg); }
+      52.2%, 100% { transform: translate(410px, 0px) rotate(0deg); }
+    }
+    @keyframes dogShadowMotion {
+      0%, 39.8%   { transform: translateX(-45px) scaleX(1); opacity: 0.16; }
+      44.8%, 46.9%{ transform: translateX(90px) scaleX(1); opacity: 0.16; }
+      49.2%       { transform: translateX(260px) scaleX(1); opacity: 0.16; }
+      50.6%       { transform: translateX(327px) scaleX(0.55); opacity: 0.07; }
+      52.2%, 100% { transform: translateX(410px) scaleX(1); opacity: 0.16; }
+    }
+
+    .dog-cel-stand      { animation: dogStand 50s steps(1, end) infinite; }
+    .dog-cel-trot       { animation: dogTrot 50s steps(1, end) infinite; }
+    .dog-cel-crouch     { animation: dogCrouch 50s steps(1, end) infinite; }
+    .dog-cel-run        { animation: dogRun 50s steps(1, end) infinite; }
+    .dog-cel-leap-open  { animation: dogLeapOpen 50s steps(1, end) infinite; }
+    .dog-cel-leap-catch { animation: dogLeapCatch 50s steps(1, end) infinite; }
+    .dog-cel-victory    { animation: dogVictory 50s steps(1, end) infinite; }
+
+    @keyframes dogStand     { 0%, 38.19% { opacity: 0; } 38.2%, 39.79% { opacity: 1; } 39.8%, 100% { opacity: 0; } }
+    @keyframes dogTrot      { 0%, 39.79% { opacity: 0; } 39.8%, 44.79% { opacity: 1; } 44.8%, 100% { opacity: 0; } }
+    @keyframes dogCrouch    { 0%, 44.79% { opacity: 0; } 44.8%, 46.89% { opacity: 1; } 46.9%, 100% { opacity: 0; } }
+    @keyframes dogRun       { 0%, 46.89% { opacity: 0; } 46.9%, 49.19% { opacity: 1; } 49.2%, 100% { opacity: 0; } }
+    @keyframes dogLeapOpen  { 0%, 49.19% { opacity: 0; } 49.2%, 50.59% { opacity: 1; } 50.6%, 100% { opacity: 0; } }
+    @keyframes dogLeapCatch { 0%, 50.59% { opacity: 0; } 50.6%, 52.19% { opacity: 1; } 52.2%, 100% { opacity: 0; } }
+    @keyframes dogVictory   { 0%, 52.19% { opacity: 0; } 52.2%, 100%   { opacity: 1; } }
+
+    .stick-flight { animation: stickArc 50s linear infinite; }
+    .stick-vis    { animation: stickShow 50s steps(1, end) infinite; }
+    .stick-echo-1 { animation: stickEcho1 50s ease-in-out infinite; }
+    .stick-echo-2 { animation: stickEcho2 50s ease-in-out infinite; }
+    .catch-spark  { animation: catchFlash 50s ease-out infinite; }
+
+    @keyframes stickShow { 0%, 46.79% { opacity: 0; } 46.8%, 50.59% { opacity: 1; } 50.6%, 100% { opacity: 0; } }
+    @keyframes stickArc {
+      0%, 46.8%   { transform: translate(0px, 0px) rotate(-25deg); }
+      47.7%       { transform: translate(84px, -32px) rotate(95deg); }
+      48.7%       { transform: translate(170px, -38px) rotate(225deg); }
+      49.7%       { transform: translate(250px, -14px) rotate(355deg); }
+      50.6%, 100% { transform: translate(316px, 28px) rotate(475deg); }
+    }
+    @keyframes stickEcho1 { 0%, 48.4% { opacity: 0; } 48.9%, 49.8% { opacity: 0.24; } 50.8%, 100% { opacity: 0; } }
+    @keyframes stickEcho2 { 0%, 49.4% { opacity: 0; } 49.9%, 50.6% { opacity: 0.16; } 51.5%, 100% { opacity: 0; } }
+    @keyframes catchFlash { 0%, 50.5% { opacity: 0; transform: scale(0.35); } 50.9% { opacity: 1.0; transform: scale(1.1); } 52.0%, 100% { opacity: 0; transform: scale(1.55); } }
+
+    /* =====================================================================
+       ACT 6: SOLO FLOATING BOWLER HAT #3 (54.8% - 60.4%) -> (377.8, 66.4)
+       Glides cleanly to Muay Thai fighter head position at gym!
+       ===================================================================== */
+    .float-hat-6    { animation: hatFloat6 50s ease-in-out infinite; }
+    .float-hat-6-e1 { animation: hat6Echo1 50s ease-in-out infinite; }
+    .float-hat-6-e2 { animation: hat6Echo2 50s ease-in-out infinite; }
+    .float-hat-6-sh { animation: hat6Shadow 50s ease-in-out infinite; }
+
+    @keyframes hatFloat6 {
+      0%, 55.1%   { transform: translate(0px, 5px) rotate(-2deg); }
+      56.6%       { transform: translate(0px, -7px) rotate(3deg); }
+      57.8%       { transform: translate(0px, 2px) rotate(-2deg); }
+      59.5%, 100% { transform: translate(-42.2px, -37.6px) rotate(2deg); }
+    }
+    @keyframes hat6Echo1  { 0%, 55.2% { opacity: 0; transform: translate(0px, 4px); } 56.3%, 57.9% { opacity: 0.24; transform: translate(0px, 0px); } 59.0%, 100% { opacity: 0; transform: translate(-12px, -4px); } }
+    @keyframes hat6Echo2  { 0%, 55.4% { opacity: 0; transform: translate(0px, 6px); } 56.5%, 57.7% { opacity: 0.11; transform: translate(0px, 0px); } 58.7%, 100% { opacity: 0; transform: translate(-18px, -6px); } }
+    @keyframes hat6Shadow { 0%, 55.1% { opacity: 0; } 56.3%, 58.0% { opacity: 0.14; } 59.2%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       ACT 7: 60FPS ARTICULATED BOXING + MUAY THAI COMBO (59.0% - 78.0%)
+       Alternating 1-2-3-2 Boxing Combo (Jab -> Cross -> Slip -> Uppercut -> Cross)
+       into Muay Thai Clinch Spear Knee -> High Roundhouse Kick -> Bowler Tip!
+       ===================================================================== */
+    .mt-ink-fg {
+      fill: var(--ink);
+      stroke: var(--paper);
+      stroke-width: 1.3;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      paint-order: stroke fill;
+    }
+    .mt-ink-bg {
+      fill: var(--ink);
+      stroke: var(--paper);
+      stroke-width: 1.05;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      paint-order: stroke fill;
+    }
+    .mt-bg-limb { opacity: 0.85; }
+
+    .mt-root        { animation: mtRoot 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-torso-pivot { animation: mtTorso 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-head-pivot  { animation: mtHead 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-lead-upper  { animation: mtLeadU 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-lead-fore   { animation: mtLeadF 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-rear-upper  { animation: mtRearU 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-rear-fore   { animation: mtRearF 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-front-thigh { animation: mtFrontT 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-front-shin  { animation: mtFrontS 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-back-thigh  { animation: mtBackT 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-back-shin   { animation: mtBackS 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+    .mt-shadow-pos  { animation: mtShadow 50s cubic-bezier(0.32, 0.04, 0.24, 1) infinite; }
+
+    @keyframes mtRoot {
+      0%, 60.4%   { transform: translate(-50px, 3.5px); }
+      61.0%       { transform: translate(-48px, 6.0px); }
+      61.6%       { transform: translate(-50px, 3.5px); }
+      62.2%       { transform: translate(-48px, 3.5px); }
+      62.7%       { transform: translate(-47px, 4.5px); }
+      63.4%       { transform: translate(-40px, 4.0px); }
+      64.2%       { transform: translate(-42px, 9.0px); }
+      65.0%       { transform: translate(-28px, 2.5px); }
+      65.4%       { transform: translate(-44px, 4.5px); }
+      65.9%       { transform: translate(-39px, 3.5px); }
+      66.8%       { transform: translate(-22px, 2.5px); }
+      67.6%       { transform: translate(-13px, -0.5px); }
+      68.4%       { transform: translate(-36px, 3.5px); }
+      69.5%       { transform: translate(-48px, 0.5px); }
+      70.4%       { transform: translate(-48px, -0.5px); }
+      71.2%       { transform: translate(-49px, 1.5px); }
+      72.0%       { transform: translate(-50px, 3.5px); }
+      72.9%       { transform: translate(-48px, 6.0px); }
+      73.8%, 100% { transform: translate(-52px, 0.5px); }
+    }
+    @keyframes mtShadow {
+      0%, 60.4%   { transform: translateX(-50px) scaleX(1.00); }
+      62.2%       { transform: translateX(-48px) scaleX(1.08); }
+      63.4%       { transform: translateX(-40px) scaleX(1.14); }
+      64.2%       { transform: translateX(-42px) scaleX(1.18); }
+      65.0%       { transform: translateX(-28px) scaleX(1.06); }
+      65.9%       { transform: translateX(-39px) scaleX(1.12); }
+      66.8%       { transform: translateX(-22px) scaleX(1.02); }
+      67.6%       { transform: translateX(-14px) scaleX(0.76); }
+      69.5%       { transform: translateX(-46px) scaleX(0.78); }
+      70.4%       { transform: translateX(-44px) scaleX(0.72); }
+      72.0%       { transform: translateX(-50px) scaleX(1.00); }
+      73.8%, 100% { transform: translateX(-52px) scaleX(0.86); }
+    }
+    @keyframes mtTorso {
+      0%, 60.4%   { transform: rotate(4deg); }
+      61.0%       { transform: rotate(6deg); }
+      61.6%       { transform: rotate(4deg); }
+      62.2%       { transform: rotate(9deg); }
+      62.7%       { transform: rotate(5deg); }
+      63.4%       { transform: rotate(16deg); }
+      64.2%       { transform: rotate(19deg); }
+      65.0%       { transform: rotate(7deg); }
+      65.4%       { transform: rotate(6deg); }
+      65.9%       { transform: rotate(15deg); }
+      66.8%       { transform: rotate(2deg); }
+      67.6%       { transform: rotate(-13deg); }
+      68.4%       { transform: rotate(4deg); }
+      69.5%       { transform: rotate(-10deg); }
+      70.4%       { transform: rotate(-22deg); }
+      71.2%       { transform: rotate(-8deg); }
+      72.0%       { transform: rotate(4deg); }
+      72.9%       { transform: rotate(6deg); }
+      73.8%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes mtHead {
+      0%, 60.4%   { transform: rotate(-2deg); }
+      61.0%       { transform: rotate(-4deg); }
+      61.6%       { transform: rotate(-2deg); }
+      62.2%       { transform: rotate(-6deg); }
+      62.7%       { transform: rotate(-3deg); }
+      63.4%       { transform: rotate(-12deg); }
+      64.2%       { transform: rotate(-15deg); }
+      65.0%       { transform: rotate(-5deg); }
+      65.4%       { transform: rotate(-4deg); }
+      65.9%       { transform: rotate(-11deg); }
+      66.8%       { transform: rotate(-1deg); }
+      67.6%       { transform: rotate(11deg); }
+      68.4%       { transform: rotate(-2deg); }
+      69.5%       { transform: rotate(8deg); }
+      70.4%       { transform: rotate(18deg); }
+      71.2%       { transform: rotate(6deg); }
+      72.0%       { transform: rotate(-2deg); }
+      72.9%       { transform: rotate(-4deg); }
+      73.8%, 100% { transform: rotate(0deg); }
+    }
+    /* Far (Lead Left) Arm: Jab #1, Rising Uppercut #3, Clinch Wrap, Kick High Guard */
+    @keyframes mtLeadU {
+      0%, 60.4%   { transform: rotate(-46deg); }
+      61.0%       { transform: rotate(-50deg); }
+      61.6%       { transform: rotate(-46deg); }
+      62.2%       { transform: rotate(-98deg); }
+      62.7%       { transform: rotate(-46deg); }
+      63.4%       { transform: rotate(-32deg); }
+      64.2%       { transform: rotate(-34deg); }
+      65.0%       { transform: rotate(-56deg); }
+      65.4%       { transform: rotate(-44deg); }
+      65.9%       { transform: rotate(-32deg); }
+      66.8%       { transform: rotate(-86deg); }
+      67.6%       { transform: rotate(-82deg); }
+      68.4%       { transform: rotate(-46deg); }
+      69.5%       { transform: rotate(-38deg); }
+      70.4%       { transform: rotate(-34deg); }
+      71.2%       { transform: rotate(-40deg); }
+      72.0%       { transform: rotate(-46deg); }
+      72.9%       { transform: rotate(-48deg); }
+      73.8%, 100% { transform: rotate(-12deg); }
+    }
+    @keyframes mtLeadF {
+      0%, 60.4%   { transform: rotate(-104deg); }
+      61.0%       { transform: rotate(-100deg); }
+      61.6%       { transform: rotate(-104deg); }
+      62.2%       { transform: rotate(-2deg); }
+      62.7%       { transform: rotate(-104deg); }
+      63.4%       { transform: rotate(-130deg); }
+      64.2%       { transform: rotate(-118deg); }
+      65.0%       { transform: rotate(-84deg); }
+      65.4%       { transform: rotate(-108deg); }
+      65.9%       { transform: rotate(-128deg); }
+      66.8%       { transform: rotate(-24deg); }
+      67.6%       { transform: rotate(-20deg); }
+      68.4%       { transform: rotate(-104deg); }
+      69.5%       { transform: rotate(-116deg); }
+      70.4%       { transform: rotate(-124deg); }
+      71.2%       { transform: rotate(-112deg); }
+      72.0%       { transform: rotate(-104deg); }
+      72.9%       { transform: rotate(-102deg); }
+      73.8%, 100% { transform: rotate(-18deg); }
+    }
+    /* Near (Foreground Power Right) Arm: Cheek Guard, Cross #2, Cross #4, Clinch, Kick Slash, Brim Tip */
+    @keyframes mtRearU {
+      0%, 60.4%   { transform: rotate(-22deg); }
+      61.0%       { transform: rotate(-24deg); }
+      61.6%       { transform: rotate(-22deg); }
+      62.2%       { transform: rotate(-20deg); }
+      62.7%       { transform: rotate(-22deg); }
+      63.4%       { transform: rotate(-104deg); }
+      64.2%       { transform: rotate(-24deg); }
+      65.0%       { transform: rotate(-20deg); }
+      65.4%       { transform: rotate(-22deg); }
+      65.9%       { transform: rotate(-103deg); }
+      66.8%       { transform: rotate(-78deg); }
+      67.6%       { transform: rotate(-76deg); }
+      68.4%       { transform: rotate(-22deg); }
+      69.5%       { transform: rotate(16deg); }
+      70.4%       { transform: rotate(52deg); }
+      71.2%       { transform: rotate(10deg); }
+      72.0%       { transform: rotate(-22deg); }
+      72.9%       { transform: rotate(-24deg); }
+      73.8%       { transform: rotate(-24deg); }
+      75.0%, 76.6%{ transform: rotate(-78deg); }
+      77.8%, 100% { transform: rotate(-12deg); }
+    }
+    @keyframes mtRearF {
+      0%, 60.4%   { transform: rotate(-138deg); }
+      61.0%       { transform: rotate(-136deg); }
+      61.6%       { transform: rotate(-138deg); }
+      62.2%       { transform: rotate(-142deg); }
+      62.7%       { transform: rotate(-138deg); }
+      63.4%       { transform: rotate(-2deg); }
+      64.2%       { transform: rotate(-134deg); }
+      65.0%       { transform: rotate(-142deg); }
+      65.4%       { transform: rotate(-138deg); }
+      65.9%       { transform: rotate(-2deg); }
+      66.8%       { transform: rotate(-28deg); }
+      67.6%       { transform: rotate(-26deg); }
+      68.4%       { transform: rotate(-138deg); }
+      69.5%       { transform: rotate(-28deg); }
+      70.4%       { transform: rotate(14deg); }
+      71.2%       { transform: rotate(-50deg); }
+      72.0%       { transform: rotate(-138deg); }
+      72.9%       { transform: rotate(-136deg); }
+      73.8%       { transform: rotate(-124deg); }
+      75.0%, 76.6%{ transform: rotate(-112deg); }
+      77.8%, 100% { transform: rotate(-24deg); }
+    }
+    /* Far (Lead Left) Leg: Athletic Stance + Tall Planted Pivot for Knee and Roundhouse */
+    @keyframes mtFrontT {
+      0%, 60.4%   { transform: rotate(-24deg); }
+      61.0%       { transform: rotate(-29deg); }
+      61.6%       { transform: rotate(-24deg); }
+      62.2%       { transform: rotate(-26deg); }
+      62.7%       { transform: rotate(-26deg); }
+      63.4%       { transform: rotate(-27deg); }
+      64.2%       { transform: rotate(-36deg); }
+      65.0%       { transform: rotate(-21deg); }
+      65.4%       { transform: rotate(-26deg); }
+      65.9%       { transform: rotate(-26deg); }
+      66.8%       { transform: rotate(-20deg); }
+      67.6%       { transform: rotate(-4deg); }
+      68.4%       { transform: rotate(-22deg); }
+      69.5%       { transform: rotate(2deg); }
+      70.4%       { transform: rotate(4deg); }
+      71.2%       { transform: rotate(-6deg); }
+      72.0%       { transform: rotate(-24deg); }
+      72.9%       { transform: rotate(-28deg); }
+      73.8%, 100% { transform: rotate(-7deg); }
+    }
+    @keyframes mtFrontS {
+      0%, 60.4%   { transform: rotate(26deg); }
+      61.0%       { transform: rotate(33deg); }
+      61.6%       { transform: rotate(26deg); }
+      62.2%       { transform: rotate(28deg); }
+      62.7%       { transform: rotate(29deg); }
+      63.4%       { transform: rotate(29deg); }
+      64.2%       { transform: rotate(45deg); }
+      65.0%       { transform: rotate(23deg); }
+      65.4%       { transform: rotate(29deg); }
+      65.9%       { transform: rotate(28deg); }
+      66.8%       { transform: rotate(22deg); }
+      67.6%       { transform: rotate(6deg); }
+      68.4%       { transform: rotate(24deg); }
+      69.5%       { transform: rotate(4deg); }
+      70.4%       { transform: rotate(2deg); }
+      71.2%       { transform: rotate(8deg); }
+      72.0%       { transform: rotate(26deg); }
+      72.9%       { transform: rotate(32deg); }
+      73.8%, 100% { transform: rotate(9deg); }
+    }
+    /* Near (Foreground Power Right) Leg: Pivot Drive -> Spear Knee -> High Roundhouse Kick */
+    @keyframes mtBackT {
+      0%, 60.4%   { transform: rotate(16deg); }
+      61.0%       { transform: rotate(19deg); }
+      61.6%       { transform: rotate(16deg); }
+      62.2%       { transform: rotate(21deg); }
+      62.7%       { transform: rotate(18deg); }
+      63.4%       { transform: rotate(25deg); }
+      64.2%       { transform: rotate(28deg); }
+      65.0%       { transform: rotate(18deg); }
+      65.4%       { transform: rotate(18deg); }
+      65.9%       { transform: rotate(24deg); }
+      66.8%       { transform: rotate(16deg); }
+      67.6%       { transform: rotate(-102deg); }
+      68.4%       { transform: rotate(16deg); }
+      69.5%       { transform: rotate(-58deg); }
+      70.4%       { transform: rotate(-105deg); }
+      71.2%       { transform: rotate(-46deg); }
+      72.0%       { transform: rotate(16deg); }
+      72.9%       { transform: rotate(19deg); }
+      73.8%, 100% { transform: rotate(9deg); }
+    }
+    @keyframes mtBackS {
+      0%, 60.4%   { transform: rotate(10deg); }
+      61.0%       { transform: rotate(14deg); }
+      61.6%       { transform: rotate(10deg); }
+      62.2%       { transform: rotate(8deg); }
+      62.7%       { transform: rotate(11deg); }
+      63.4%       { transform: rotate(3deg); }
+      64.2%       { transform: rotate(16deg); }
+      65.0%       { transform: rotate(8deg); }
+      65.4%       { transform: rotate(12deg); }
+      65.9%       { transform: rotate(4deg); }
+      66.8%       { transform: rotate(10deg); }
+      67.6%       { transform: rotate(112deg); }
+      68.4%       { transform: rotate(12deg); }
+      69.5%       { transform: rotate(66deg); }
+      70.4%       { transform: rotate(3deg); }
+      71.2%       { transform: rotate(56deg); }
+      72.0%       { transform: rotate(10deg); }
+      72.9%       { transform: rotate(14deg); }
+      73.8%, 100% { transform: rotate(4deg); }
+    }
+
+    /* Heavy Muay Thai Banana Bag Physics: Exact contact acceleration on all 6 strikes! */
+    .bag-swing { animation: bagPhysics 50s cubic-bezier(0.28, 0.72, 0.32, 1) infinite; }
+    @keyframes bagPhysics {
+      0%, 62.1%   { transform: rotate(0deg); }
+      /* #1 Left Jab impact (62.2%) */
+      62.7%       { transform: rotate(-11deg); }
+      63.3%       { transform: rotate(-2deg); }
+      /* #2 Right Cross impact (63.4%) */
+      64.1%       { transform: rotate(-19deg); }
+      64.9%       { transform: rotate(2deg); }
+      /* #3 Rising Uppercut impact (65.0%) */
+      65.4%       { transform: rotate(-15deg); }
+      65.8%       { transform: rotate(-1deg); }
+      /* #4 Right Cross impact (65.9%) */
+      66.4%       { transform: rotate(-18deg); }
+      66.9%       { transform: rotate(2deg); }
+      67.5%       { transform: rotate(0deg); }
+      /* #5 Muay Thai Clinch Knee impact (67.6%) */
+      68.3%       { transform: rotate(-22deg); }
+      69.5%       { transform: rotate(4deg); }
+      70.3%       { transform: rotate(0deg); }
+      /* #6 Muay Thai High Roundhouse Kick impact (70.4%) — HUGE weighted pendulum! */
+      71.4%       { transform: rotate(-32deg); }
+      73.2%       { transform: rotate(11deg); }
+      74.8%       { transform: rotate(-7deg); }
+      76.4%       { transform: rotate(3deg); }
+      77.8%, 100% { transform: rotate(0deg); }
+    }
+
+    /* Kinetic Impact Shockwaves and Chronophotographic Kick Sweep Trail */
+    .mt-hit-upper { animation: hitUpper 50s ease-out infinite; }
+    .mt-hit-mid   { animation: hitMid 50s ease-out infinite; }
+    .mt-kick-arc  { animation: kickArc 50s ease-out infinite; }
+
+    @keyframes hitUpper {
+      0%, 62.1%   { opacity: 0; transform: scale(0.35); }
+      62.3%       { opacity: 1; transform: scale(1.0); }
+      62.9%       { opacity: 0; transform: scale(1.35); }
+      63.3%       { opacity: 0; transform: scale(0.35); }
+      63.6%       { opacity: 1; transform: scale(1.18); }
+      64.3%       { opacity: 0; transform: scale(1.50); }
+      64.9%       { opacity: 0; transform: scale(0.35); }
+      65.2%       { opacity: 1; transform: scale(1.12); }
+      65.7%       { opacity: 0; transform: scale(1.42); }
+      65.85%      { opacity: 0; transform: scale(0.35); }
+      66.1%       { opacity: 1; transform: scale(1.18); }
+      66.8%, 100% { opacity: 0; transform: scale(1.50); }
+    }
+    @keyframes hitMid {
+      0%, 67.5%   { opacity: 0; transform: scale(0.35); }
+      67.8%       { opacity: 1; transform: scale(1.15); }
+      68.6%       { opacity: 0; transform: scale(1.50); }
+      70.3%       { opacity: 0; transform: scale(0.35); }
+      70.6%       { opacity: 1; transform: scale(1.35); }
+      71.8%, 100% { opacity: 0; transform: scale(1.75); }
+    }
+    @keyframes kickArc {
+      0%, 69.9%   { opacity: 0; }
+      70.4%       { opacity: 0.65; }
+      71.2%, 100% { opacity: 0; }
+    }
+
+    /* =====================================================================
+       ACT 8: SOLO FLOATING BOWLER HAT #4 (77.6% - 83.2%) -> (342, 54.5)
+       Glides gently onto the back of his head overlooking the sunset!
+       ===================================================================== */
+    .float-hat-8    { animation: hatFloat8 50s ease-in-out infinite; }
+    .float-hat-8-e1 { animation: hat8Echo1 50s ease-in-out infinite; }
+    .float-hat-8-e2 { animation: hat8Echo2 50s ease-in-out infinite; }
+    .float-hat-8-sh { animation: hat8Shadow 50s ease-in-out infinite; }
+
+    @keyframes hatFloat8 {
+      0%, 77.9%   { transform: translate(0px, 5px) rotate(-2deg); }
+      79.4%       { transform: translate(0px, -6px) rotate(2.5deg); }
+      80.6%       { transform: translate(0px, 2px) rotate(-1.5deg); }
+      82.3%, 100% { transform: translate(-78px, -49.5px) rotate(0deg); }
+    }
+    @keyframes hat8Echo1  { 0%, 78.0% { opacity: 0; transform: translate(0px, 4px); } 79.1%, 80.7% { opacity: 0.24; transform: translate(0px, 0px); } 81.8%, 100% { opacity: 0; transform: translate(-14px, -4px); } }
+    @keyframes hat8Echo2  { 0%, 78.2% { opacity: 0; transform: translate(0px, 6px); } 79.3%, 80.5% { opacity: 0.11; transform: translate(0px, 0px); } 81.5%, 100% { opacity: 0; transform: translate(-22px, -6px); } }
+    @keyframes hat8Shadow { 0%, 77.9% { opacity: 0; } 79.1%, 80.8% { opacity: 0.14; } 82.0%, 100% { opacity: 0; } }
+
+    /* =====================================================================
+       ACT 9: WATCHING THE SUNSET FROM BEHIND WITH HIS DOG (81.8% - 100%)
+       Poetic monochrome silhouette overlooking the shimmering sea horizon
+       ===================================================================== */
+    .sunset-sun      { animation: sunDescend 50s linear infinite; }
+    .sunset-cloud-1  { animation: cloudDrift1 50s linear infinite; }
+    .sunset-cloud-2  { animation: cloudDrift2 50s linear infinite; }
+    .sunset-birds    { animation: birdsGlide 50s linear infinite; }
+    .water-glint-a   { animation: waterShimmerA 2.5s ease-in-out infinite; }
+    .water-glint-b   { animation: waterShimmerB 2.5s ease-in-out infinite; }
+    .sunset-arm-sal  { animation: sunsetBrimSalute 50s ease-in-out infinite; }
+    .sunset-arm-rest { animation: sunsetArmRest 50s ease-in-out infinite; }
+    .sunset-head-tilt{ animation: sunsetHeadTilt 50s ease-in-out infinite; }
+    .sunset-dog-tail { animation: sunsetDogTail 2.5s ease-in-out infinite; }
+    .sunset-grass    { animation: grassSway 2.5s ease-in-out infinite; }
+
+    @keyframes sunDescend {
+      0%, 82.0%   { transform: translateY(144px); }
+      99.0%, 100% { transform: translateY(186px); }
+    }
+    @keyframes cloudDrift1 {
+      0%, 82.0%   { transform: translateX(-18px); }
+      100%        { transform: translateX(18px); }
+    }
+    @keyframes cloudDrift2 {
+      0%, 82.0%   { transform: translateX(14px); }
+      100%        { transform: translateX(-16px); }
+    }
+    @keyframes birdsGlide {
+      0%, 82.0%   { transform: translate(-28px, 6px); opacity: 0.55; }
+      91.0%       { transform: translate(12px, -3px); opacity: 0.72; }
+      99.5%, 100% { transform: translate(48px, -10px); opacity: 0.35; }
+    }
+    @keyframes waterShimmerA {
+      0%, 100% { transform: scaleX(0.90); opacity: 0.32; }
+      50%      { transform: scaleX(1.08); opacity: 0.68; }
+    }
+    @keyframes waterShimmerB {
+      0%, 100% { transform: scaleX(1.06); opacity: 0.60; }
+      50%      { transform: scaleX(0.86); opacity: 0.28; }
+    }
+    /* Quiet gentleman's bowler-brim salute toward the setting sun (89.5% - 95.5%) */
+    @keyframes sunsetArmRest {
+      0%, 88.8%   { opacity: 1; }
+      89.6%, 94.8%{ opacity: 0; }
+      95.6%, 100% { opacity: 1; }
+    }
+    @keyframes sunsetBrimSalute {
+      0%, 88.8%   { opacity: 0; transform: rotate(22deg); }
+      90.2%, 94.0%{ opacity: 1; transform: rotate(0deg); }
+      95.6%, 100% { opacity: 0; transform: rotate(22deg); }
+    }
+    @keyframes sunsetHeadTilt {
+      0%, 88.5%   { transform: rotate(0deg); }
+      90.5%, 94.2%{ transform: rotate(3.5deg); }
+      96.0%, 100% { transform: rotate(0deg); }
+    }
+    @keyframes sunsetDogTail {
+      0%, 100% { transform: rotate(-7deg); }
+      50%      { transform: rotate(11deg); }
+    }
+    @keyframes grassSway {
+      0%, 100% { transform: rotate(-4deg); }
+      50%      { transform: rotate(5deg); }
+    }
+
+    /* =====================================================================
+       ACCESSIBILITY: REDUCED MOTION FALLBACK (Clean Act 1 Static Gallery)
+       ===================================================================== */
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
+      .act-1 { opacity: 1; }
+      .act-2, .act-3, .act-4, .act-5, .act-6, .act-7, .act-8, .act-9 { opacity: 0; }
       .scene-1 { opacity: 0.18; }
       .scene-2 { opacity: 0.30; }
       .scene-3 { opacity: 0.48; }
@@ -93,161 +753,241 @@
 
     <!-- Reusable Iconic Black Bowler Hat (Bombín), centered at brim (0, 0) -->
     <g id="bowler">
-      <!-- Classic rounded dome -->
       <path d="M -10.5 0 C -10.5 -19.5, 10.5 -19.5, 10.5 0 Z" fill="var(--ink)" />
-      <!-- Fine gallery specular highlight on felt dome -->
       <path d="M -6 -4.5 C -6 -11.5, -1.5 -15, 2.5 -15.2 C -1.2 -13.2, -3.5 -9.5, -3.5 -4.5 Z" fill="var(--paper)" opacity="0.28" />
-      <!-- Signature curled-up bowler brim -->
       <path d="M -17 -2.2 C -15.5 -5.8, -11.5 -1.4, -9 -0.5 Q 0 2 9 -0.5 C 11.5 -1.4, 15.5 -5.8, 17 -2.2 C 15.8 2.6, 8 3.6, 0 3.6 C -8 3.6, -15.8 2.6, -17 -2.2 Z" fill="var(--ink)" />
     </g>
 
-    <!-- Reusable Elongated Profile Head (facing right), centered around neck top (0, 74) -->
+    <!-- Reusable Elongated Profile Head (facing right), neck bottom at y=83 -->
     <g id="head-profile">
-      <!-- Neck -->
       <rect x="-2.6" y="72" width="5.4" height="11" rx="2" fill="var(--ink)" />
-      <!-- Aristocratic silhouette head facing right -->
       <path d="M -6.5 62 C -6.5 51.5, 7.2 51.5, 7.6 60.5 C 8 63.2, 9.8 65.2, 9.2 66.8 C 8.4 67.8, 7.8 68.4, 7.4 70.5 C 6.2 74.6, -5.2 74.2, -6.5 62 Z" fill="var(--ink)" />
     </g>
 
-    <!-- ====== POSE 1: Entering Stride ====== -->
+    <!-- ACT 1 POSES -->
     <g id="pose-1">
-      <!-- Ground contact shadow -->
       <ellipse cx="1" cy="228.5" rx="28" ry="2.2" fill="var(--ink)" opacity="0.16" />
-      <!-- Slim umbrella/cane angled behind -->
       <line x1="-25" y1="142" x2="-4" y2="210" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
       <path d="M -25 142 C -27 137, -32 138, -31 143" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
-      <!-- Back arm -->
       <path d="M -7 89 C -13 108, -19 125, -25 142" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
-      <!-- Back leg (trailing stride) -->
       <path d="M -6 132 L -17 177 L -30 219 L -25 221 L -10 179 L 2 134 Z" fill="var(--ink)" />
-      <!-- Back shoe (heel lifting) -->
       <path d="M -31 217 L -21 224 C -17 226.5, -14.5 225, -16 222.5 L -26 216 Z" fill="var(--ink)" />
-      <!-- Front leg (long stepping stride) -->
       <path d="M 1 132 L 15 177 L 20 223 L 25 223 L 22 175 L 9 132 Z" fill="var(--ink)" />
-      <!-- Front shoe -->
       <path d="M 18 222 L 34 226 C 36.5 226.8, 35.5 228, 32 228 L 17 228 Z" fill="var(--ink)" />
-      <!-- Elongated slim overcoat (gentle forward lean & flowing tail) -->
       <path d="M -10 83 C -1 80, 9 81, 12 85 L 14 114 L 16 150 C 6 152, -7 153, -24 157 C -16 135, -13 112, -10 83 Z" fill="var(--ink)" />
-      <!-- Crisp white shirt collar V & slim tie cutout -->
-      <path d="M 1 82.5 L 5.8 96.5 L 9.8 83.2 Z" fill="var(--paper)" />
-      <path d="M 4.6 83 L 5.8 94.5 L 6.8 83 Z" fill="var(--ink)" />
-      <!-- Front arm swinging forward -->
+      <path d="M 1 82.5 L 5.8 96.5 L 9.8 83.2 Z" fill="var(--paper)" /><path d="M 4.6 83 L 5.8 94.5 L 6.8 83 Z" fill="var(--ink)" />
       <path d="M 7 88 C 14 106, 20 123, 26 138" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
-      <!-- Head + Bowler -->
-      <g transform="rotate(4 2 76)">
-        <use href="#head-profile" x="2" y="0" />
-        <use href="#bowler" x="2" y="54.5" />
-      </g>
+      <g transform="rotate(4 2 76)"><use href="#head-profile" x="2" y="0" /><use href="#bowler" x="2" y="54.5" /></g>
     </g>
 
-    <!-- ====== POSE 2: Mid-Stride Transition (Hand Rising) ====== -->
     <g id="pose-2">
       <ellipse cx="2" cy="228.5" rx="22" ry="2.2" fill="var(--ink)" opacity="0.16" />
-      <!-- Slim umbrella carried close -->
       <line x1="-13" y1="142" x2="-22" y2="218" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
       <path d="M -13 142 C -12 137, -17 136, -18 140" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
-      <!-- Back arm -->
       <path d="M -8 87 C -12 106, -14 125, -13 142" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
-      <!-- Supporting leg (tall slender vertical) -->
       <path d="M -5 133 L -6 178 L -5 223 L 0 223 L 2 178 L 3 133 Z" fill="var(--ink)" />
       <path d="M -7 222 L 9 226 C 11.5 226.8, 10.5 228, 7 228 L -8 228 Z" fill="var(--ink)" />
-      <!-- Passing leg gliding through -->
       <path d="M 1 132 L 15 173 L 10 215 L 15 216 L 22 172 L 9 132 Z" fill="var(--ink)" />
       <path d="M 8 214 L 23 220 C 25.5 221, 24.5 222.5, 21 222 L 7 218 Z" fill="var(--ink)" />
-      <!-- Slim tailored coat -->
       <path d="M -10 83 C -1 80, 9 81, 11 85 L 12 115 L 13 151 C 3 153, -6 153, -17 155 C -12 133, -11 110, -10 83 Z" fill="var(--ink)" />
-      <!-- Crisp white collar V & tie -->
-      <path d="M 0 82.5 L 4.8 96.5 L 8.8 83 Z" fill="var(--paper)" />
-      <path d="M 3.6 83 L 4.8 94.5 L 5.8 83 Z" fill="var(--ink)" />
-      <!-- Front arm lifting smoothly toward the hat -->
+      <path d="M 0 82.5 L 4.8 96.5 L 8.8 83 Z" fill="var(--paper)" /><path d="M 3.6 83 L 4.8 94.5 L 5.8 83 Z" fill="var(--ink)" />
       <path d="M 7 87 Q 15 101 20 107 L 19 84" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       <circle cx="19" cy="83" r="2.7" fill="var(--ink)" />
-      <!-- Head + Bowler -->
-      <g transform="rotate(2 1 76)">
-        <use href="#head-profile" x="1" y="0" />
-        <use href="#bowler" x="1" y="54.5" />
-      </g>
+      <g transform="rotate(2 1 76)"><use href="#head-profile" x="1" y="0" /><use href="#bowler" x="1" y="54.5" /></g>
     </g>
 
-    <!-- ====== POSE 3: Tall Poise — Fingers Touching Brim ====== -->
     <g id="pose-3">
       <ellipse cx="1" cy="228.5" rx="20" ry="2.2" fill="var(--ink)" opacity="0.16" />
-      <!-- Cane planted vertically on horizon line -->
       <line x1="-15" y1="143" x2="-15" y2="228" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
       <path d="M -15 143 C -15 137, -21 137, -21 142" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
-      <!-- Left arm resting on cane -->
       <path d="M -9 87 C -14 106, -16 125, -15 142" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
-      <!-- Tall graceful standing legs -->
       <path d="M -7 133 L -8 179 L -8 223 L -3 223 L -2 179 L 0 133 Z" fill="var(--ink)" />
       <path d="M -10 222 L 5 226 C 7.5 226.8, 6.5 228, 3 228 L -11 228 Z" fill="var(--ink)" />
       <path d="M 1 133 L 7 179 L 8 223 L 13 223 L 13 178 L 8 133 Z" fill="var(--ink)" />
       <path d="M 6 222 L 22 226 C 24.5 226.8, 23.5 228, 20 228 L 5 228 Z" fill="var(--ink)" />
-      <!-- Elongated vertical overcoat -->
       <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 152 C 4 153, -5 153, -14 153 C -12 132, -12 110, -11 83 Z" fill="var(--ink)" />
-      <!-- Crisp white collar V & tie -->
-      <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" />
-      <path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
-      <!-- Right arm gracefully reaching up to pinch the curled brim -->
+      <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
       <path d="M 8 87 C 26 95, 29 77, 14 56" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       <circle cx="13.5" cy="55.5" r="2.7" fill="var(--ink)" />
-      <!-- Head + Bowler -->
-      <use href="#head-profile" x="0.5" y="0" />
-      <use href="#bowler" x="0.5" y="54.5" />
+      <use href="#head-profile" x="0.5" y="0" /><use href="#bowler" x="0.5" y="54.5" />
     </g>
 
-    <!-- ====== POSE 4: Signature Courteous Bow & Translucent Bowler Tip ====== -->
     <g id="pose-4-base">
       <ellipse cx="2" cy="228.5" rx="23" ry="2.2" fill="var(--ink)" opacity="0.16" />
-      <!-- Cane planted firmly behind -->
       <line x1="-17" y1="143" x2="-17" y2="228" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
       <path d="M -17 143 C -17 137, -23 137, -23 142" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
-      <!-- Standing legs (poised bow) -->
       <path d="M -7 133 L -10 179 L -11 223 L -6 223 L -4 179 L 0 133 Z" fill="var(--ink)" />
       <path d="M -13 222 L 2 226 C 4.5 226.8, 3.5 228, 0 228 L -14 228 Z" fill="var(--ink)" />
       <path d="M 1 133 L 10 179 L 12 223 L 17 223 L 16 178 L 8 133 Z" fill="var(--ink)" />
       <path d="M 10 222 L 26 226 C 28.5 226.8, 27.5 228, 24 228 L 9 228 Z" fill="var(--ink)" />
-      <!-- Upper body leaning in an elegant slight bow -->
       <g transform="rotate(8 0 134)">
-        <!-- Left arm steadying cane -->
         <path d="M -9 88 C -16 108, -18 126, -15 142" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
-        <!-- Slim coat -->
         <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 151 C 4 152, -5 152, -14 152 C -12 132, -12 110, -11 83 Z" fill="var(--ink)" />
-        <!-- Crisp white collar V & tie -->
-        <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" />
-        <path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
-        <!-- Uncovered head tilted gently in greeting -->
-        <g transform="rotate(6 1 75)">
-          <use href="#head-profile" x="1" y="0" />
-        </g>
+        <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+        <g transform="rotate(6 1 75)"><use href="#head-profile" x="1" y="0" /></g>
       </g>
     </g>
 
-    <!-- ====== POSE 5: Graceful Departure Stride ====== -->
     <g id="pose-5">
       <ellipse cx="3" cy="228.5" rx="28" ry="2.2" fill="var(--ink)" opacity="0.16" />
-      <!-- Back arm swinging lightly -->
       <path d="M -8 88 C -15 106, -21 124, -24 139" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
-      <!-- Back leg pushing off -->
       <path d="M -6 132 L -15 177 L -26 219 L -21 221 L -8 179 L 2 134 Z" fill="var(--ink)" />
       <path d="M -27 217 L -17 224 C -13 226.5, -10.5 225, -12 222.5 L -22 216 Z" fill="var(--ink)" />
-      <!-- Front leg striding briskly out -->
       <path d="M 1 132 L 16 177 L 23 223 L 28 223 L 24 175 L 9 132 Z" fill="var(--ink)" />
       <path d="M 21 222 L 37 226 C 39.5 226.8, 38.5 228, 35 228 L 20 228 Z" fill="var(--ink)" />
-      <!-- Slim overcoat with fluttering tail -->
       <path d="M -10 83 C -1 80, 9 81, 12 85 L 14 114 L 16 149 C 6 151, -6 152, -23 157 C -15 135, -13 112, -10 83 Z" fill="var(--ink)" />
-      <!-- Crisp white collar V & tie -->
-      <path d="M 1 82.5 L 5.8 96.5 L 9.8 83.2 Z" fill="var(--paper)" />
-      <path d="M 4.6 83 L 5.8 94.5 L 6.8 83 Z" fill="var(--ink)" />
-      <!-- Front arm carrying cane horizontally in confident stride -->
+      <path d="M 1 82.5 L 5.8 96.5 L 9.8 83.2 Z" fill="var(--paper)" /><path d="M 4.6 83 L 5.8 94.5 L 6.8 83 Z" fill="var(--ink)" />
       <path d="M 7 88 C 14 105, 19 122, 21 136" fill="none" stroke="var(--ink)" stroke-width="5.2" stroke-linecap="round" />
       <line x1="16" y1="134" x2="46" y2="178" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
       <path d="M 16 134 C 13 130, 9 133, 12 137" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
-      <!-- Head + Bowler (jaunty departure tilt) -->
-      <g transform="rotate(5 2 76)">
-        <use href="#head-profile" x="2" y="0" />
-        <use href="#bowler" x="2" y="54.5" />
-      </g>
+      <g transform="rotate(5 2 76)"><use href="#head-profile" x="2" y="0" /><use href="#bowler" x="2" y="54.5" /></g>
     </g>
+
+    <!-- ACT 3 SHARED SEATED COMPONENTS (Smooth Non-Intersecting Knees & Tailored Coat) -->
+    <g id="seated-legs-std">
+      <path d="M -46 154 L -11 155 Q -5 155.5, -6 163 L -10 223 L -15 223 L -13 164 L -46 164 Z" fill="var(--ink)" />
+      <path d="M -17 222 L -2 226 C 0.5 226.8, -0.5 228, -4 228 L -18 228 Z" fill="var(--ink)" />
+      <path d="M -42 153 L -3 154 Q 3.5 154.5, 2.5 163 L -0.5 223 L -5.5 223 L -5.5 164 L -42 164 Z" fill="var(--ink)" />
+      <path d="M -7.5 222 L 8.5 226 C 11 226.8, 10 228, 6.5 228 L -8.5 228 Z" fill="var(--ink)" />
+      <path d="M -55 152 L -56 172 L -46 171 L -44 155 Z" fill="var(--ink)" />
+    </g>
+
+    <g id="seated-legs-crossed">
+      <path d="M -45 154 L -10 155 Q -4 155.5, -5 163 L -9 223 L -14 223 L -12 164 L -45 164 Z" fill="var(--ink)" />
+      <path d="M -16 222 L 0 226 C 2.5 226.8, 1.5 228, -2 228 L -17 228 Z" fill="var(--ink)" />
+      <path d="M -42 153 L -2 147 Q 5 146.5, 6 154 L 12.5 196 L 7.5 197 L -1.5 156 L -42 162 Z" fill="var(--ink)" />
+      <path d="M 6 194 L 21 200 C 23.5 201, 22.5 203, 19 202.5 L 5 198 Z" fill="var(--ink)" />
+      <path d="M -55 152 L -56 172 L -46 171 L -44 155 Z" fill="var(--ink)" />
+    </g>
+
+    <g id="seated-torso">
+      <path d="M -53 111 C -44 108, -33 109, -30 113 L -29 144 L -29 162 C -38 164, -49 164, -57 164 C -55 146, -54 128, -53 111 Z" fill="var(--ink)" />
+      <path d="M -42 110.5 L -37.2 124.5 L -33.2 111 Z" fill="var(--paper)" /><path d="M -38.4 111 L -37.2 122.5 L -36.2 111 Z" fill="var(--ink)" />
+      <path d="M -44 111 L -39 127 M -37 127 L -37 160" fill="none" stroke="var(--paper)" stroke-width="0.85" opacity="0.32" />
+      <circle cx="-35" cy="136" r="1.0" fill="var(--paper)" opacity="0.48" /><circle cx="-35" cy="145" r="1.0" fill="var(--paper)" opacity="0.48" />
+      <line x1="-47" y1="149" x2="-40" y2="149" stroke="var(--paper)" stroke-width="0.9" opacity="0.36" stroke-linecap="round" />
+    </g>
+
+    <!-- ACT 5 REUSABLE ASSETS: WOODEN STICK & REAL LITTLE DOG! -->
+    <g id="stick">
+      <path d="M -13 1 Q -1 -1, 13 -0.5" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" />
+      <path d="M 1 -0.5 L 6.5 -6.5" fill="none" stroke="var(--ink)" stroke-width="2.0" stroke-linecap="round" />
+    </g>
+
+    <g id="dog-upper">
+      <path d="M -15 -19 C -15 -26, 6 -27, 13 -24 C 17 -22, 17 -14, 11 -13 L -10 -13 C -15 -13, -17 -15, -15 -19 Z" fill="var(--ink)" />
+      <path d="M 8 -22 L 13 -31 C 14.5 -35.5, 21.5 -35.5, 23.5 -31.5 L 29.5 -30.5 C 31.8 -30, 31.8 -26.5, 29 -26 L 23 -25.5 C 21.5 -22.5, 17.5 -20.5, 13 -19.5 Z" fill="var(--ink)" />
+      <!-- Cute perky dog ear + collar cutout -->
+      <path d="M 17 -33.5 C 14 -41.5, 9.5 -40.5, 11.5 -32 Z" fill="var(--ink)" />
+      <line x1="10.5" y1="-24.5" x2="17" y2="-22" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round" />
+    </g>
+
+    <g id="dog-tail-wag">
+      <path class="type-a" d="M -14 -21 C -21 -24, -24 -30, -19 -34" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+      <path class="type-b" d="M -14 -21 C -22 -21, -26 -25, -23 -30" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+    </g>
+
+    <!-- ACT 7 SCULPTED ATHLETIC BOXER / MUAY THAI FIGHTER (FULL BOXING SHORTS + SEAMLESS JOINTS!) -->
+    <!-- Detailed Boxing Glove anchored at wrist (0,0), pointing +Y along forearm -->
+    <g id="mt-glove-fg">
+      <path class="mt-ink-fg" d="M -3.9 -1 L 3.9 -1 L 4.1 4.2 L -4.1 4.2 Z" />
+      <path class="mt-ink-fg" d="M -5.4 4.0 C -7.0 8.0, -6.2 15.0, -0.4 15.8 C 5.3 16.0, 6.9 10.4, 5.6 5.0 C 5.1 3.5, -4.0 3.2, -5.4 4.0 Z" />
+      <line x1="-3.7" y1="1.6" x2="3.7" y2="1.6" stroke="var(--paper)" stroke-width="0.9" opacity="0.85" />
+      <line x1="-4.6" y1="4.2" x2="4.8" y2="4.2" stroke="var(--paper)" stroke-width="1.05" />
+      <path d="M -4.2 5.6 C -1.3 6.9, -0.9 11.4, -3.7 12.6" fill="none" stroke="var(--paper)" stroke-width="1.0" stroke-linecap="round" />
+      <path d="M 2.0 6.8 C 3.7 8.4, 3.9 11.6, 2.2 13.2" fill="none" stroke="var(--paper)" stroke-width="0.8" opacity="0.32" stroke-linecap="round" />
+    </g>
+    <g id="mt-glove-bg">
+      <path class="mt-ink-bg" d="M -3.8 -1 L 3.8 -1 L 4.0 4.2 L -4.0 4.2 Z" />
+      <path class="mt-ink-bg" d="M -5.2 4.0 C -6.8 8.0, -6.0 15.0, -0.4 15.8 C 5.1 16.0, 6.7 10.4, 5.4 5.0 C 4.9 3.5, -3.9 3.2, -5.2 4.0 Z" />
+      <line x1="-3.6" y1="1.6" x2="3.6" y2="1.6" stroke="var(--paper)" stroke-width="0.85" opacity="0.8" />
+      <line x1="-4.5" y1="4.2" x2="4.7" y2="4.2" stroke="var(--paper)" stroke-width="1.0" />
+      <path d="M -4.0 5.6 C -1.2 6.9, -0.8 11.4, -3.6 12.6" fill="none" stroke="var(--paper)" stroke-width="0.95" stroke-linecap="round" />
+    </g>
+
+    <!-- Fuller Athletic Arms: Solid organic fill + fine dark outline ONLY on outer side edges (ZERO marionette rings!) -->
+    <g id="mt-upper-fg">
+      <path fill="var(--ink)" d="M -5.4 0 C -6.2 9, -5.4 19, -4.1 27 A 4.1 4.1 0 0 0 4.1 27 C 5.4 19, 6.0 9, 5.2 0 A 5.3 5.3 0 0 0 -5.4 0 Z" />
+      <!-- Fine dark hairline ONLY along outer bicep/tricep sides (open at elbow for seamless flow!) -->
+      <path fill="none" stroke="var(--paper)" stroke-width="1.15" stroke-linecap="round" d="M -5.3 -1.5 C -6.2 8.5, -5.4 18.5, -4.1 26.5 M 5.1 -1.5 C 6.0 8.5, 5.4 18.5, 4.1 26.5" />
+    </g>
+    <g id="mt-fore-fg">
+      <path fill="var(--ink)" d="M -4.1 0 C -4.9 8, -4.1 16, -3.2 24 L 3.2 24 C 4.1 16, 4.7 8, 4.0 0 A 4.05 4.05 0 0 0 -4.1 0 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.15" stroke-linecap="round" d="M -4.1 0.5 C -4.9 8, -4.1 16, -3.2 23.5 M 4.0 0.5 C 4.7 8, 4.1 16, 3.2 23.5" />
+      <use href="#mt-glove-fg" x="0" y="23.5" />
+    </g>
+    <g id="mt-upper-bg">
+      <path fill="var(--ink)" d="M -5.2 0 C -5.9 9, -5.2 19, -3.9 27 A 3.9 3.9 0 0 0 3.9 27 C 5.2 19, 5.7 9, 5.0 0 A 5.1 5.1 0 0 0 -5.2 0 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.0" stroke-linecap="round" d="M -5.1 -1.5 C -5.9 8.5, -5.2 18.5, -3.9 26.5 M 4.9 -1.5 C 5.7 8.5, 5.2 18.5, 3.9 26.5" />
+    </g>
+    <g id="mt-fore-bg">
+      <path fill="var(--ink)" d="M -3.9 0 C -4.6 8, -3.9 16, -3.0 24 L 3.0 24 C 3.9 16, 4.5 8, 3.9 0 A 3.9 3.9 0 0 0 -3.9 0 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.0" stroke-linecap="round" d="M -3.9 0.5 C -4.6 8, -3.9 16, -3.0 23.5 M 3.9 0.5 C 4.5 8, 3.9 16, 3.0 23.5" />
+      <use href="#mt-glove-bg" x="0" y="23.5" />
+    </g>
+
+    <!-- FULL BOXING / MUAY THAI SHORTS LEGS + ATHLETIC THIGHS (moves dynamically with every step, knee & kick!) -->
+    <g id="mt-thigh-fg">
+      <!-- Lower bare athletic thigh emerging from inside boxing shorts (y=22..41) -->
+      <path fill="var(--ink)" d="M -6.2 20 L 6.2 20 L 4.8 41 A 4.8 4.8 0 0 1 -4.8 41 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.15" stroke-linecap="round" d="M -6.1 24 L -4.8 40.5 M 6.1 24 L 4.8 40.5" />
+      <!-- Wide-cut Boxing / Muay Thai Shorts Pant Leg (y=-2..25, billowing athletic cut!) -->
+      <path class="mt-ink-fg" d="M -8.8 -2 C -10.5 7, -10.8 17, -10.2 25.5 C -4 26.8, 4 26.8, 10.2 25.5 C 10.8 17, 10.4 7, 8.8 -2 Z" />
+      <!-- Classic boxing shorts bottom hem trim & subtle athletic side stripe -->
+      <path d="M -10.0 22.8 Q 0 24.0 10.0 22.8" fill="none" stroke="var(--paper)" stroke-width="1.05" opacity="0.78" />
+      <line x1="-1.0" y1="0" x2="-1.6" y2="23.0" stroke="var(--paper)" stroke-width="1.15" opacity="0.38" stroke-linecap="round" />
+      <line x1="1.6" y1="0" x2="1.0" y2="23.0" stroke="var(--paper)" stroke-width="0.85" opacity="0.26" stroke-linecap="round" />
+    </g>
+    <g id="mt-shin-fg">
+      <!-- Fuller athletic calf + seamless knee (zero ring!) + Muay Thai ankle wraps + sleek foot -->
+      <path fill="var(--ink)" d="M -4.8 0 C -6.8 10, -6.2 24, -3.2 40 L 3.3 40 C 4.6 25, 5.3 12, 4.6 0 A 4.7 4.7 0 0 0 -4.8 0 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.15" stroke-linecap="round" d="M -4.8 0.8 C -6.8 10, -6.2 24, -3.2 39.5 M 4.6 0.8 C 5.3 12, 4.6 25, 3.3 39.5" />
+      <path class="mt-ink-fg" d="M -3.5 38.6 L 8.6 42.0 C 10.6 42.6, 10.2 44.3, 7.6 44.3 L -4.0 44.3 C -5.2 44.3, -5.0 40.8, -3.5 38.6 Z" />
+      <line x1="-3.5" y1="34.2" x2="3.7" y2="34.2" stroke="var(--paper)" stroke-width="1.05" opacity="0.85" />
+      <line x1="-3.3" y1="37.2" x2="3.5" y2="37.2" stroke="var(--paper)" stroke-width="1.05" opacity="0.85" />
+    </g>
+    <g id="mt-thigh-bg">
+      <path fill="var(--ink)" d="M -6.0 20 L 6.0 20 L 4.6 41 A 4.6 4.6 0 0 1 -4.6 41 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.0" stroke-linecap="round" d="M -5.9 24 L -4.6 40.5 M 5.9 24 L 4.6 40.5" />
+      <!-- Wide-cut Boxing Shorts Rear/Lead Leg -->
+      <path class="mt-ink-bg" d="M -8.5 -2 C -10.1 7, -10.4 17, -9.8 25.5 C -3.8 26.8, 3.8 26.8, 9.8 25.5 C 10.4 17, 10.0 7, 8.5 -2 Z" />
+      <path d="M -9.6 22.8 Q 0 24.0 9.6 22.8" fill="none" stroke="var(--paper)" stroke-width="1.0" opacity="0.72" />
+    </g>
+    <g id="mt-shin-bg">
+      <path fill="var(--ink)" d="M -4.6 0 C -6.5 10, -5.9 24, -3.0 40 L 3.2 40 C 4.4 25, 5.1 12, 4.4 0 A 4.5 4.5 0 0 0 -4.6 0 Z" />
+      <path fill="none" stroke="var(--paper)" stroke-width="1.0" stroke-linecap="round" d="M -4.6 0.8 C -6.5 10, -5.9 24, -3.0 39.5 M 4.4 0.8 C 5.1 12, 4.4 25, 3.2 39.5" />
+      <path class="mt-ink-bg" d="M -3.4 38.6 L 8.4 42.0 C 10.4 42.6, 10.0 44.3, 7.4 44.3 L -3.8 44.3 C -5.0 44.3, -4.8 40.8, -3.4 38.6 Z" />
+      <line x1="-3.4" y1="34.2" x2="3.6" y2="34.2" stroke="var(--paper)" stroke-width="1.0" opacity="0.8" />
+      <line x1="-3.2" y1="37.2" x2="3.4" y2="37.2" stroke="var(--paper)" stroke-width="1.0" opacity="0.8" />
+    </g>
+
+    <!-- Broader Athletic Fighter Torso (solid boxing silhouette, zero skeleton stick look!) -->
+    <g id="mt-fighter-upper">
+      <path class="mt-ink-bg" d="M -13.5 -53 C -6 -57.5, 8 -56.5, 14.2 -50 C 16.5 -38, 13.5 -22, 11.2 -9 L -11.2 -9 C -13.4 -22, -15.4 -38, -13.5 -53 Z" />
+      <!-- Athletic boxing singlet neckline & chest contour -->
+      <path d="M -5 -55.4 Q 3.5 -49.5 10.5 -53.2" fill="none" stroke="var(--paper)" stroke-width="1.15" opacity="0.65" />
+      <path d="M 5.5 -40 C 6.6 -30, 6.0 -20, 4.8 -12" fill="none" stroke="var(--paper)" stroke-width="0.9" opacity="0.28" stroke-linecap="round" />
+    </g>
+
+    <!-- Wide Boxing / Muay Thai Shorts Championship Elastic Waistband & Pelvis Bridge -->
+    <g id="mt-shorts-overlay">
+      <path class="mt-ink-fg" d="M -12.4 -13.5 L 12.4 -13.5 L 13.8 5.0 C 9.5 7.5, -9.5 7.5, -13.8 5.0 Z" />
+      <!-- Classic 3-row multi-elastic boxing waistband stitching + front label patch -->
+      <line x1="-12.2" y1="-10.2" x2="12.2" y2="-10.2" stroke="var(--paper)" stroke-width="1.0" opacity="0.82" />
+      <line x1="-12.5" y1="-7.0" x2="12.5" y2="-7.0" stroke="var(--paper)" stroke-width="0.95" opacity="0.72" />
+      <line x1="-12.8" y1="-3.8" x2="12.8" y2="-3.8" stroke="var(--paper)" stroke-width="0.95" opacity="0.68" />
+      <rect x="0.5" y="-11.5" width="7.5" height="6.2" rx="1.2" fill="var(--ink)" stroke="var(--paper)" stroke-width="0.9" opacity="0.85" />
+    </g>
+
+    <!-- ACT 9 CLIP PATH & SOFT ATMOSPHERIC SUNSET GLOW GRADIENT -->
+    <clipPath id="sunsetClip">
+      <rect x="64" y="10" width="712" height="176" />
+    </clipPath>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="42%" stop-color="#f0f2f5" stop-opacity="0.24" />
+      <stop offset="68%" stop-color="#f0f2f5" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#f0f2f5" stop-opacity="0" />
+    </radialGradient>
   </defs>
 
   <!-- Minimal Gallery Canvas -->
@@ -257,70 +997,630 @@
     <!-- Fine minimalist horizon line -->
     <line x1="44" y1="228" x2="796" y2="228" stroke="var(--line)" stroke-width="1" />
 
-    <!-- ========== SCENE 1: Entering Stride ========== -->
-    <g transform="translate(116, 0)">
-      <g class="scene-1">
-        <use href="#pose-1" x="-22" y="0" class="ghost-far" />
-        <use href="#pose-1" x="-10" y="0" class="ghost-near" />
-        <use href="#pose-1" x="0" y="0" />
+    <!-- ===================================================================
+         ACT 1: ORIGINAL 5-STEP BOWLER HAT TIP (0% - 9.0%)
+         =================================================================== -->
+    <g class="act-1">
+      <g transform="translate(116, 0)"><g class="scene-1"><use href="#pose-1" x="-22" y="0" class="ghost-far" /><use href="#pose-1" x="-10" y="0" class="ghost-near" /><use href="#pose-1" x="0" y="0" /></g></g>
+      <g transform="translate(268, 0)"><g class="scene-2"><use href="#pose-2" x="-21" y="0" class="ghost-far" /><use href="#pose-2" x="-10" y="0" class="ghost-near" /><use href="#pose-2" x="0" y="0" /></g></g>
+      <g transform="translate(420, 0)"><g class="scene-3"><use href="#pose-3" x="-18" y="0" class="ghost-far" /><use href="#pose-3" x="-8" y="0" class="ghost-near" /><use href="#pose-3" x="0" y="0" /></g></g>
+      <g transform="translate(572, 0)">
+        <g class="scene-4">
+          <use href="#pose-4-base" x="-18" y="0" class="ghost-far" /><use href="#pose-4-base" x="-8" y="0" class="ghost-near" /><use href="#pose-4-base" x="0" y="0" />
+          <g class="tip-echo-1" transform="translate(15, 53) rotate(6)"><use href="#bowler" /></g>
+          <g class="tip-echo-2" transform="translate(27, 45) rotate(13)"><use href="#bowler" /></g>
+          <g class="tip-echo-3" transform="translate(39, 43) rotate(18)"><use href="#bowler" /></g>
+          <g class="tip-bowler-arm">
+            <path d="M 14.5 88 Q 36 85 48 52" fill="none" stroke="var(--ink)" stroke-width="4.9" stroke-linecap="round" />
+            <circle cx="48" cy="51.5" r="2.7" fill="var(--ink)" />
+            <g transform="translate(50, 47) rotate(22)"><use href="#bowler" /></g>
+          </g>
+        </g>
       </g>
+      <g transform="translate(722, 0)"><g class="scene-5"><use href="#pose-5" x="-22" y="0" class="ghost-far" /><use href="#pose-5" x="-10" y="0" class="ghost-near" /><use href="#pose-5" x="0" y="0" /></g></g>
     </g>
 
-    <!-- ========== SCENE 2: Mid-Stride Transition ========== -->
-    <g transform="translate(268, 0)">
-      <g class="scene-2">
-        <use href="#pose-2" x="-21" y="0" class="ghost-far" />
-        <use href="#pose-2" x="-10" y="0" class="ghost-near" />
-        <use href="#pose-2" x="0" y="0" />
-      </g>
+    <!-- ===================================================================
+         ACT 2: SOLO FLOATING BOWLER HAT #1 (8.8% - 15.0%) -> (380, 82.5)
+         =================================================================== -->
+    <g class="act-2" transform="translate(420, 0)">
+      <ellipse class="float-hat-2-sh" cx="0" cy="228.5" rx="19" ry="2.1" fill="var(--ink)" />
+      <g transform="translate(0, 122)"><g class="float-hat-2-e2"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 113)"><g class="float-hat-2-e1"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 104)"><g class="float-hat-2"><use href="#bowler" /></g></g>
     </g>
 
-    <!-- ========== SCENE 3: Tall Poise & Hand on Brim ========== -->
-    <g transform="translate(420, 0)">
-      <g class="scene-3">
-        <use href="#pose-3" x="-18" y="0" class="ghost-far" />
-        <use href="#pose-3" x="-8" y="0" class="ghost-near" />
-        <use href="#pose-3" x="0" y="0" />
+    <!-- ===================================================================
+         ACT 3: CENTERED CODING + IDEA BUBBLE + CALM STAND UP (13.6% - 34.4%)
+         =================================================================== -->
+    <g class="act-3" transform="translate(420, 0)">
+      <ellipse cx="-32" cy="228.5" rx="36" ry="2.2" fill="var(--ink)" opacity="0.16" />
+      <ellipse cx="54" cy="228.5" rx="54" ry="2.2" fill="var(--ink)" opacity="0.14" />
+
+      <g transform="translate(-66, 228)">
+        <g class="chair-motion">
+          <path d="M 0 0 L 4 -62 L -3 -112" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M -5.5 -108 Q -1.5 -95 0.5 -84" fill="none" stroke="var(--ink)" stroke-width="4.4" stroke-linecap="round" />
+          <line x1="3" y1="-62" x2="39" y2="-62" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
+          <line x1="36" y1="-62" x2="38" y2="0" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" />
+          <line x1="2" y1="-26" x2="37" y2="-26" stroke="var(--ink)" stroke-width="1.3" opacity="0.45" />
+        </g>
       </g>
-    </g>
 
-    <!-- ========== SCENE 4: Climax Bow & Translucent Bowler Tip Arc ========== -->
-    <g transform="translate(572, 0)">
-      <g class="scene-4">
-        <!-- Translucent full-body ghosts -->
-        <use href="#pose-4-base" x="-18" y="0" class="ghost-far" />
-        <use href="#pose-4-base" x="-8" y="0" class="ghost-near" />
-        <!-- Main bowing silhouette -->
-        <use href="#pose-4-base" x="0" y="0" />
+      <g transform="translate(94, 228)">
+        <rect x="-88" y="-81" width="96" height="4.5" rx="1.8" fill="var(--ink)" />
+        <rect x="-80" y="-76.5" width="80" height="2" fill="var(--ink)" opacity="0.42" />
+        <line x1="-80" y1="-77" x2="-80" y2="0" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="0" y1="-77" x2="0" y2="0" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" />
+        <line x1="-80" y1="-24" x2="0" y2="-24" stroke="var(--ink)" stroke-width="1.3" opacity="0.40" />
+      </g>
 
-        <!-- Translucent chronophotographic arc of the black bowler lifting through the air -->
-        <g class="tip-echo-1" transform="translate(15, 53) rotate(6)">
-          <use href="#bowler" />
-        </g>
-        <g class="tip-echo-2" transform="translate(27, 45) rotate(13)">
-          <use href="#bowler" />
-        </g>
-        <g class="tip-echo-3" transform="translate(39, 43) rotate(18)">
-          <use href="#bowler" />
-        </g>
+      <!-- Keyboard, Mouse, Coffee Mug & Monitor -->
+      <g transform="translate(24, 145)">
+        <path d="M -14 2 L -11 -3 L 12 -3 L 14 2 Z" fill="var(--ink)" />
+        <line x1="-8.5" y1="-4.2" x2="-3.5" y2="-4.2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="-1" y1="-4.2" x2="4" y2="-4.2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+        <line x1="6.5" y1="-4.2" x2="10" y2="-4.2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+      </g>
+      <path d="M 42 147 C 42 143.2, 48.5 143.2, 48.5 147 Z" fill="var(--ink)" />
+      <line x1="45.2" y1="143.8" x2="45.2" y2="145.6" stroke="var(--paper)" stroke-width="0.8" />
 
-        <!-- Animated outstretched arm holding the lifted black bowler hat -->
-        <g class="tip-bowler-arm">
-          <path d="M 14.5 88 Q 36 85 48 52" fill="none" stroke="var(--ink)" stroke-width="4.9" stroke-linecap="round" />
-          <circle cx="48" cy="51.5" r="2.7" fill="var(--ink)" />
-          <g transform="translate(50, 47) rotate(22)">
-            <use href="#bowler" />
+      <g transform="translate(94, 142)">
+        <g class="steam-wisp"><path d="M -1.5 -7 Q -3.5 -11, -1 -14.5 M 2 -7 Q 4 -10.5, 1.8 -14" fill="none" stroke="var(--ink)" stroke-width="1" stroke-linecap="round" /></g>
+        <rect x="-3.5" y="-4" width="7" height="9" rx="1.4" fill="var(--ink)" />
+        <path d="M 3.5 -2 C 6.6 -2, 6.6 3.2, 3.5 3.2" fill="none" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" />
+      </g>
+
+      <g transform="translate(68, 126)">
+        <path d="M -11 21 L 11 21 L 7 18 L -7 18 Z" fill="var(--ink)" />
+        <path d="M -2 19 L 2 5 L 6 5 L 2 19 Z" fill="var(--ink)" />
+        <rect x="-20" y="-23" width="38" height="28" rx="3.2" fill="var(--ink)" />
+        <rect x="-17" y="-20" width="32" height="21" rx="1.6" fill="var(--paper)" />
+        <circle cx="-1" cy="3" r="1" fill="var(--paper)" />
+        <g class="screen-code">
+          <circle cx="-13.5" cy="-17.5" r="0.8" fill="var(--ink)" opacity="0.65" /><circle cx="-10.8" cy="-17.5" r="0.8" fill="var(--ink)" opacity="0.45" /><circle cx="-8.1" cy="-17.5" r="0.8" fill="var(--ink)" opacity="0.3" />
+          <line x1="-15.5" y1="-15.2" x2="13.5" y2="-15.2" stroke="var(--ink)" stroke-width="0.6" opacity="0.28" />
+          <line class="code-line-1" x1="-13" y1="-12.2" x2="4" y2="-12.2" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" />
+          <line class="code-line-2" x1="-10" y1="-8.2" x2="10" y2="-8.2" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" />
+          <line class="code-line-3" x1="-10" y1="-4.2" x2="1" y2="-4.2" stroke="var(--ink)" stroke-width="1.5" stroke-linecap="round" />
+          <rect class="code-cursor" x="4" y="-5.7" width="2.4" height="3.0" fill="var(--ink)" />
+        </g>
+        <!-- Crisp clean checkmark ✓ when code ships before he stands up! -->
+        <g class="screen-done">
+          <path d="M -7 -9.5 L -2.5 -5 L 6 -14" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      <!-- CODING CELS 3.1 -> 3.7 -->
+      <g class="cel-3-1">
+        <use href="#seated-legs-std" /><use href="#seated-torso" />
+        <path d="M -34 118 C -22 132, -8 139, 12 142" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" /><circle cx="13" cy="142" r="2.4" fill="var(--ink)" />
+        <path d="M -35 117 C -16 122, -13 102, -26 84" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-26.5" cy="83.5" r="2.5" fill="var(--ink)" />
+        <use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" />
+      </g>
+      <g class="cel-3-2">
+        <use href="#seated-legs-std" />
+        <g transform="rotate(17 -41 160)"><use href="#seated-torso" /><g transform="rotate(4 -40 102)"><use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" /></g></g>
+        <g class="type-a"><path d="M -26 120 Q -6 140, 18 143" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" /><circle cx="19" cy="143" r="2.4" fill="var(--ink)" /><path d="M -22 119 Q 2 135, 28 138" fill="none" stroke="var(--ink)" stroke-width="4.6" stroke-linecap="round" /><circle cx="29" cy="138" r="2.4" fill="var(--ink)" /></g>
+        <g class="type-b"><path d="M -26 120 Q -6 135, 17 138" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" /><circle cx="18" cy="138" r="2.4" fill="var(--ink)" /><path d="M -22 119 Q 2 140, 29 143" fill="none" stroke="var(--ink)" stroke-width="4.6" stroke-linecap="round" /><circle cx="30" cy="143" r="2.4" fill="var(--ink)" /></g>
+      </g>
+      <g class="cel-3-3">
+        <use href="#seated-legs-crossed" />
+        <g transform="rotate(-5 -42 160)">
+          <use href="#seated-torso" />
+          <path d="M -46 119 C -42 138, -32 148, -12 151" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" />
+          <path d="M -34 118 Q -12 134, -15 139 L -32 103" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-32.5" cy="102.5" r="2.5" fill="var(--ink)" />
+          <g transform="rotate(-4 -40 102)"><use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" /></g>
+        </g>
+      </g>
+      <g class="cel-3-4">
+        <use href="#seated-legs-std" />
+        <g transform="rotate(6 -41 160)"><use href="#seated-torso" /><g transform="rotate(3 -40 102)"><use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="81.5" /></g></g>
+        <g class="type-a"><path d="M -31 117 L -5 117 L 18 142" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="19" cy="142" r="2.4" fill="var(--ink)" /><path d="M -29 116 L 3 114 L 28 134" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="29" cy="134" r="2.4" fill="var(--ink)" /></g>
+        <g class="type-b"><path d="M -31 117 L -5 112 L 18 134" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" stroke-linejoin="round" /><circle cx="19" cy="134" r="2.4" fill="var(--ink)" /><path d="M -29 116 L 3 120 L 29 142" fill="none" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="30" cy="142" r="2.4" fill="var(--ink)" /></g>
+      </g>
+      <g class="cel-3-5">
+        <ellipse cx="-42" cy="160" rx="14" ry="8" fill="var(--ink)" />
+        <path d="M -46 156 L -10 158 Q -4 158.5, -4.5 166 L -4 223 L -9 223 L -11 167 L -46 166 Z" fill="var(--ink)" /><path d="M -11 222 L 4 226 C 6.5 226.8, 5.5 228, 2 228 L -12 228 Z" fill="var(--ink)" />
+        <path d="M -43 155 L -2 157 Q 4.5 157.5, 4 165 L 4 223 L -1 223 L -3 166 L -43 165 Z" fill="var(--ink)" /><path d="M -3 222 L 12 226 C 14.5 226.8, 13.5 228, 10 228 L -4 228 Z" fill="var(--ink)" />
+        <g transform="rotate(-13 -43 160)">
+          <use href="#seated-torso" />
+          <path d="M -34 116 C -20 105, -24 91, -42 93" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" />
+          <path d="M -50 116 C -64 106, -62 93, -46 93" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" />
+          <g transform="rotate(-10 -40 102)"><use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" /></g>
+        </g>
+      </g>
+      <g class="cel-3-6">
+        <use href="#seated-legs-std" /><use href="#seated-torso" />
+        <path d="M -45 119 Q -28 140, 10 144" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" /><circle cx="11" cy="144" r="2.4" fill="var(--ink)" />
+        <path d="M -33 117 L -10 111 L -5 83" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-5" cy="82.5" r="2.5" fill="var(--ink)" />
+        <line x1="-5" y1="81" x2="-4" y2="75" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+        <g transform="rotate(-4 -40 102)"><use href="#head-profile" x="-40" y="28" /></g>
+        <g transform="translate(-40, 76.5) rotate(-5)"><use href="#bowler" /></g>
+      </g>
+      <g class="cel-3-7">
+        <use href="#seated-legs-std" />
+        <g transform="rotate(11 -41 160)"><use href="#seated-torso" /><use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" /></g>
+        <g class="type-a"><path d="M -29 118 Q -8 139, 18 143" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" /><path d="M -25 118 Q 0 135, 28 138" fill="none" stroke="var(--ink)" stroke-width="4.6" stroke-linecap="round" /></g>
+        <g class="type-b"><path d="M -29 118 Q -8 135, 18 138" fill="none" stroke="var(--ink)" stroke-width="4.7" stroke-linecap="round" /><path d="M -25 118 Q 0 140, 29 143" fill="none" stroke="var(--ink)" stroke-width="4.6" stroke-linecap="round" /></g>
+      </g>
+
+      <!-- CEL 3.8: Calmly Rising From Chair -->
+      <g class="cel-3-8">
+        <path d="M -44 146 L -24 182 L -29 223 L -24 223 L -17 182 L -36 146 Z" fill="var(--ink)" />
+        <path d="M -31 222 L -15 226 C -12.5 226.8, -13.5 228, -17 228 L -32 228 Z" fill="var(--ink)" />
+        <path d="M -37 146 L -15 181 L -17 223 L -12 223 L -8 180 L -29 146 Z" fill="var(--ink)" />
+        <path d="M -19 222 L -3 226 C -0.5 226.8, -1.5 228, -5 228 L -20 228 Z" fill="var(--ink)" />
+        <g transform="translate(2, -13) rotate(8 -40 160)">
+          <use href="#seated-torso" />
+          <path d="M -34 118 L -14 134 L -4 144" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" />
+          <path d="M -48 119 L -54 140 L -48 152" fill="none" stroke="var(--ink)" stroke-width="4.8" stroke-linecap="round" />
+          <use href="#head-profile" x="-40" y="28" /><use href="#bowler" x="-40" y="82.5" />
+        </g>
+      </g>
+
+      <!-- CEL 3.9: Standing Tall, Adjusting Bowler Brim Calmly Before Heading Out -->
+      <g class="cel-3-9" transform="translate(-34, 0)">
+        <path d="M -7 133 L -8 179 L -8 223 L -3 223 L -2 179 L 0 133 Z" fill="var(--ink)" /><path d="M -10 222 L 5 226 C 7.5 226.8, 6.5 228, 3 228 L -11 228 Z" fill="var(--ink)" />
+        <path d="M 1 133 L 7 179 L 8 223 L 13 223 L 13 178 L 8 133 Z" fill="var(--ink)" /><path d="M 6 222 L 22 226 C 24.5 226.8, 23.5 228, 20 228 L 5 228 Z" fill="var(--ink)" />
+        <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 152 C 4 153, -5 153, -14 153 C -12 132, -12 110, -11 83 Z" fill="var(--ink)" />
+        <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+        <path d="M -9 87 C -13 106, -15 125, -14 142" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" />
+        <path d="M 8 87 C 26 95, 29 77, 14 56" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="13.5" cy="55.5" r="2.7" fill="var(--ink)" />
+        <use href="#head-profile" x="0.5" y="0" /><use href="#bowler" x="0.5" y="54.5" />
+      </g>
+
+      <!-- IDEA BUBBLE -->
+      <g transform="translate(-4, 42)">
+        <g class="idea-bubble">
+          <circle cx="-18" cy="21" r="2.2" fill="var(--ink)" /><circle cx="-12" cy="14" r="3.4" fill="var(--ink)" />
+          <path d="M -14 7 C -21 7, -23 -3, -16 -7 C -16 -15, -5 -19, 2 -14 C 9 -19, 20 -13, 18 -4 C 24 0, 21 10, 12 9 C 7 13, -7 12, -14 7 Z" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.7" stroke-linejoin="round" />
+          <path d="M -5 -4 C -5 -10.5, 5 -10.5, 5 -4 C 5 -1, 2.7 0.6, 2.4 2.8 L -2.4 2.8 C -2.7 0.6, -5 -1, -5 -4 Z" fill="var(--ink)" />
+          <path d="M -1.5 1.5 L -1.5 -3 L 0 -4.8 L 1.5 -3 L 1.5 1.5" fill="none" stroke="var(--paper)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+          <line x1="-2.3" y1="4.6" x2="2.3" y2="4.6" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" /><line x1="-1.5" y1="6.4" x2="1.5" y2="6.4" stroke="var(--ink)" stroke-width="1.3" stroke-linecap="round" />
+          <g class="idea-rays">
+            <line x1="0" y1="-21" x2="0" y2="-26" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="-17" y1="-15" x2="-21" y2="-19" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="17" y1="-15" x2="21" y2="-19" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="-25" y1="-2" x2="-30" y2="-2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
+            <line x1="25" y1="-2" x2="30" y2="-2" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" />
           </g>
         </g>
       </g>
     </g>
 
-    <!-- ========== SCENE 5: Graceful Departure Stride ========== -->
-    <g transform="translate(722, 0)">
-      <g class="scene-5">
-        <use href="#pose-5" x="-22" y="0" class="ghost-far" />
-        <use href="#pose-5" x="-10" y="0" class="ghost-near" />
-        <use href="#pose-5" x="0" y="0" />
+    <!-- ===================================================================
+         ACT 4: SOLO FLOATING BOWLER HAT #2 (34.0% - 39.6%) -> (122, 54.5)
+         =================================================================== -->
+    <g class="act-4" transform="translate(420, 0)">
+      <ellipse class="float-hat-4-sh" cx="0" cy="228.5" rx="19" ry="2.1" fill="var(--ink)" />
+      <g transform="translate(0, 122)"><g class="float-hat-4-e2"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 113)"><g class="float-hat-4-e1"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 104)"><g class="float-hat-4"><use href="#bowler" /></g></g>
+    </g>
+
+    <!-- ===================================================================
+         ACT 5: WALKING & PLAYING FETCH WITH HIS REAL DOG (38.2% - 55.2%)
+         =================================================================== -->
+    <g class="act-5">
+      <g class="man-walk-pos">
+        <ellipse cx="1" cy="228.5" rx="24" ry="2.2" fill="var(--ink)" opacity="0.16" />
+        <g class="cel-5-start">
+          <path d="M -7 133 L -8 179 L -8 223 L -3 223 L -2 179 L 0 133 Z" fill="var(--ink)" /><path d="M -10 222 L 5 226 C 7.5 226.8, 6.5 228, 3 228 L -11 228 Z" fill="var(--ink)" />
+          <path d="M 1 133 L 7 179 L 8 223 L 13 223 L 13 178 L 8 133 Z" fill="var(--ink)" /><path d="M 6 222 L 22 226 C 24.5 226.8, 23.5 228, 20 228 L 5 228 Z" fill="var(--ink)" />
+          <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 152 C 4 153, -5 153, -14 153 C -12 132, -12 110, -11 83 Z" fill="var(--ink)" />
+          <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+          <path d="M -9 88 C -14 106, -16 125, -15 141" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" />
+          <path d="M 8 88 C 14 106, 19 123, 22 137" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" />
+          <g transform="translate(26, 138) rotate(14)"><use href="#stick" /></g>
+          <use href="#head-profile" x="2" y="0" /><use href="#bowler" x="2" y="54.5" />
+        </g>
+        <g class="cel-5-walk">
+          <g class="walk-bob">
+            <g transform="translate(-7, 88)"><g class="walk-arm-back"><path d="M 0 0 C -2 19, -2 36, -1 52" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" /><circle cx="-1" cy="52.5" r="2.5" fill="var(--ink)" /></g></g>
+            <g transform="translate(-2, 134)"><g class="walk-thigh-back"><path d="M -4 0 L 4 0 L 3 47 L -3 47 Z" fill="var(--ink)" /><circle cx="0" cy="46" r="3.2" fill="var(--ink)" /><g transform="translate(0, 46)"><g class="walk-shin-back"><path d="M -3 0 L 3 0 L 2.5 44 L -2.5 44 Z" fill="var(--ink)" /><path d="M -4 43 L 12 46.5 C 14.5 47.2, 13.5 48.5, 10 48.5 L -5 48.5 Z" fill="var(--ink)" /></g></g></g></g>
+            <g transform="translate(3, 134)"><g class="walk-thigh-front"><path d="M -4 0 L 4 0 L 3 47 L -3 47 Z" fill="var(--ink)" /><circle cx="0" cy="46" r="3.2" fill="var(--ink)" /><g transform="translate(0, 46)"><g class="walk-shin-front"><path d="M -3 0 L 3 0 L 2.5 44 L -2.5 44 Z" fill="var(--ink)" /><path d="M -4 43 L 12 46.5 C 14.5 47.2, 13.5 48.5, 10 48.5 L -5 48.5 Z" fill="var(--ink)" /></g></g></g></g>
+            <path d="M -10 83 C -1 80, 9 81, 12 85 L 13 115 L 15 150 C 5 152, -7 153, -21 156 C -15 134, -12 111, -10 83 Z" fill="var(--ink)" />
+            <path d="M 1 82.5 L 5.8 96.5 L 9.8 83.2 Z" fill="var(--paper)" /><path d="M 4.6 83 L 5.8 94.5 L 6.8 83 Z" fill="var(--ink)" />
+            <g transform="translate(7, 88)"><g class="walk-arm-front"><path d="M 0 0 C 2 18, 3 35, 4 50" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" /><circle cx="4" cy="50.5" r="2.5" fill="var(--ink)" /><g transform="translate(10, 51) rotate(14)"><use href="#stick" /></g></g></g>
+            <g transform="rotate(3 2 76)"><use href="#head-profile" x="2" y="0" /><use href="#bowler" x="2" y="54.5" /></g>
+          </g>
+        </g>
+        <g class="cel-5-wind">
+          <path d="M -7 133 L -12 179 L -15 223 L -10 223 L -6 179 L 0 133 Z" fill="var(--ink)" /><path d="M -17 222 L -1 226 C 1.5 226.8, 0.5 228, -3 228 L -18 228 Z" fill="var(--ink)" />
+          <path d="M 1 133 L 10 179 L 13 223 L 18 223 L 16 178 L 8 133 Z" fill="var(--ink)" /><path d="M 11 222 L 27 226 C 29.5 226.8, 28.5 228, 25 228 L 10 228 Z" fill="var(--ink)" />
+          <g transform="rotate(-9 0 134)">
+            <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 152 C 3 153, -7 154, -20 156 C -14 134, -12 110, -11 83 Z" fill="var(--ink)" />
+            <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+            <path d="M 8 88 C 19 96, 28 103, 33 108" fill="none" stroke="var(--ink)" stroke-width="4.9" stroke-linecap="round" /><circle cx="33.5" cy="108.5" r="2.5" fill="var(--ink)" />
+            <path d="M -9 87 L -26 86 L -29 63" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="-29" cy="62" r="2.6" fill="var(--ink)" />
+            <g transform="translate(-30, 58) rotate(-42)"><use href="#stick" /></g>
+            <use href="#head-profile" x="1" y="0" /><use href="#bowler" x="1" y="54.5" />
+          </g>
+        </g>
+        <g class="cel-5-throw">
+          <path d="M -6 132 L -17 177 L -28 219 L -23 221 L -10 179 L 2 134 Z" fill="var(--ink)" /><path d="M -29 217 L -19 224 C -15 226.5, -12.5 225, -14 222.5 L -24 216 Z" fill="var(--ink)" />
+          <path d="M 1 132 L 15 177 L 19 223 L 24 223 L 21 175 L 9 132 Z" fill="var(--ink)" /><path d="M 17 222 L 33 226 C 35.5 226.8, 34.5 228, 31 228 L 16 228 Z" fill="var(--ink)" />
+          <g transform="rotate(10 0 134)">
+            <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 14 150 C 4 152, -7 153, -24 157 C -16 135, -13 112, -11 83 Z" fill="var(--ink)" />
+            <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+            <path d="M -9 88 C -19 102, -26 116, -30 128" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" />
+            <path d="M 8 87 Q 25 84 40 76" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" /><circle cx="40.5" cy="75.5" r="2.6" fill="var(--ink)" />
+            <use href="#head-profile" x="1" y="0" /><use href="#bowler" x="1" y="54.5" />
+          </g>
+        </g>
+        <g class="cel-5-proud">
+          <path d="M -7 133 L -8 179 L -8 223 L -3 223 L -2 179 L 0 133 Z" fill="var(--ink)" /><path d="M -10 222 L 5 226 C 7.5 226.8, 6.5 228, 3 228 L -11 228 Z" fill="var(--ink)" />
+          <path d="M 1 133 L 7 179 L 8 223 L 13 223 L 13 178 L 8 133 Z" fill="var(--ink)" /><path d="M 6 222 L 22 226 C 24.5 226.8, 23.5 228, 20 228 L 5 228 Z" fill="var(--ink)" />
+          <path d="M -11 83 C -2 80, 9 81, 11 85 L 12 116 L 13 152 C 4 153, -5 153, -14 153 C -12 132, -12 110, -11 83 Z" fill="var(--ink)" />
+          <path d="M -0.5 82.5 L 4.2 96.5 L 8.2 83 Z" fill="var(--paper)" /><path d="M 3 83 L 4.2 94.5 L 5.2 83 Z" fill="var(--ink)" />
+          <path d="M -9 87 C -13 106, -15 125, -14 142" fill="none" stroke="var(--ink)" stroke-width="5.1" stroke-linecap="round" />
+          <path d="M 8 87 C 26 95, 29 77, 14 56" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><circle cx="13.5" cy="55.5" r="2.7" fill="var(--ink)" />
+          <use href="#head-profile" x="0.5" y="0" /><use href="#bowler" x="0.5" y="54.5" />
+        </g>
+      </g>
+
+      <g class="stick-echo-1" transform="translate(448, 48) rotate(225)"><use href="#stick" /></g>
+      <g class="stick-echo-2" transform="translate(528, 72) rotate(355)"><use href="#stick" /></g>
+      <g class="stick-vis" transform="translate(278, 86)"><g class="stick-flight"><use href="#stick" /></g></g>
+      <g transform="translate(594, 114)">
+        <g class="catch-spark">
+          <line x1="0" y1="-9" x2="0" y2="-18" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="8" y1="-6" x2="15" y2="-12" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="10" y1="3" x2="18" y2="6" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+          <line x1="-8" y1="-6" x2="-15" y2="-12" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- HIS REAL DOG (Adorable silhouette terrier/hound!) -->
+      <g transform="translate(245, 228)">
+        <ellipse class="dog-ground-shadow" cx="2" cy="0.5" rx="18" ry="1.9" fill="var(--ink)" />
+        <g class="dog-motion">
+          <g class="dog-cel-stand">
+            <use href="#dog-tail-wag" />
+            <line x1="-12" y1="-14" x2="-14" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-14" x2="-9" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="8" y1="-14" x2="8" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="13" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <use href="#dog-upper" />
+          </g>
+          <g class="dog-cel-trot">
+            <g class="type-a"><use href="#dog-tail-wag" /><line x1="-12" y1="-14" x2="-18" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-14" x2="-5" y2="-3.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="8" y1="-14" x2="5" y2="-3.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="18" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><use href="#dog-upper" /></g>
+            <g class="type-b" transform="translate(0, -2)"><use href="#dog-tail-wag" /><line x1="-12" y1="-14" x2="-9" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-14" x2="-14" y2="-4" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="8" y1="-14" x2="14" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="8" y2="-4" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><use href="#dog-upper" /></g>
+          </g>
+          <g class="dog-cel-crouch" transform="scale(-1, 1)">
+            <g transform="translate(0, 2) rotate(14 0 -16)"><use href="#dog-tail-wag" /><use href="#dog-upper" /></g>
+            <line x1="-12" y1="-18" x2="-15" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-18" x2="-10" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M 8 -11 L 14 -3 L 22 -1.5" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 11 -11 L 17 -3 L 25 -1.5" fill="none" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          </g>
+          <g class="dog-cel-run">
+            <g class="type-a" transform="translate(0, -4)"><path d="M -14 -21 C -22 -22, -27 -24, -29 -27" fill="none" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round" /><line x1="-12" y1="-15" x2="-25" y2="-5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-9" y1="-14" x2="-21" y2="-2" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="10" y1="-15" x2="24" y2="-6" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="21" y2="-2" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><use href="#dog-upper" /></g>
+            <g class="type-b" transform="translate(0, -1)"><path d="M -14 -21 C -21 -23, -25 -27, -24 -31" fill="none" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round" /><line x1="-12" y1="-14" x2="-4" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-14" x2="-1" y2="-3.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="10" y1="-14" x2="4" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="13" y1="-14" x2="8" y2="-3.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><use href="#dog-upper" /></g>
+          </g>
+          <g class="dog-cel-leap-open">
+            <path d="M -14 -21 C -23 -20, -28 -21, -31 -24" fill="none" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round" />
+            <line x1="-12" y1="-16" x2="-28" y2="-8" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-9" y1="-14" x2="-24" y2="-4" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="10" y1="-16" x2="26" y2="-12" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="23" y2="-7" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M -15 -19 C -15 -26, 6 -27, 13 -24 C 17 -22, 17 -14, 11 -13 L -10 -13 C -15 -13, -17 -15, -15 -19 Z" fill="var(--ink)" />
+            <path d="M 8 -22 L 13 -31 C 14.5 -35.5, 21.5 -35.5, 23.5 -31.5 L 30 -32 C 32 -31.8, 32 -29, 29.5 -28.8 L 24 -28 L 29 -25.2 C 30.8 -24.2, 29.8 -22.2, 27.5 -23 L 22 -24.8 C 20 -22.2, 16.5 -20.5, 13 -19.5 Z" fill="var(--ink)" />
+            <path d="M 16 -33.5 C 10 -39, 6 -36.5, 11 -31 Z" fill="var(--ink)" />
+            <line x1="10.5" y1="-24.5" x2="17" y2="-22" stroke="var(--paper)" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+          <g class="dog-cel-leap-catch">
+            <path d="M -14 -21 C -22 -22, -27 -24, -29 -28" fill="none" stroke="var(--ink)" stroke-width="3.1" stroke-linecap="round" />
+            <line x1="-12" y1="-16" x2="-26" y2="-7" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-9" y1="-14" x2="-22" y2="-3" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="10" y1="-16" x2="25" y2="-9" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="21" y2="-4" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <use href="#dog-upper" />
+            <g transform="translate(28, -28) rotate(24)"><use href="#stick" /></g>
+          </g>
+          <g class="dog-cel-victory" transform="scale(-1, 1)">
+            <use href="#dog-tail-wag" />
+            <line x1="-12" y1="-14" x2="-14" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="-8" y1="-14" x2="-9" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="8" y1="-14" x2="8" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" /><line x1="12" y1="-14" x2="13" y2="-1.5" stroke="var(--ink)" stroke-width="3.2" stroke-linecap="round" />
+            <use href="#dog-upper" />
+            <g transform="translate(28, -28) rotate(-14)"><use href="#stick" /></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===================================================================
+         ACT 6: SOLO FLOATING BOWLER HAT #3 (54.8% - 60.4%) -> (377.8, 66.4)
+         =================================================================== -->
+    <g class="act-6" transform="translate(420, 0)">
+      <ellipse class="float-hat-6-sh" cx="0" cy="228.5" rx="19" ry="2.1" fill="var(--ink)" />
+      <g transform="translate(0, 122)"><g class="float-hat-6-e2"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 113)"><g class="float-hat-6-e1"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 104)"><g class="float-hat-6"><use href="#bowler" /></g></g>
+    </g>
+
+    <!-- ===================================================================
+         ACT 7: 60FPS ARTICULATED BOXING + MUAY THAI ON HEAVY BAG (59.0% - 78.0%)
+         Centered stage translate(420, 0)
+         =================================================================== -->
+    <g class="act-7" transform="translate(420, 0)">
+      <!-- Subtle gym floor shadows -->
+      <ellipse class="mt-shadow-pos" cx="0" cy="228.5" rx="34" ry="2.2" fill="var(--ink)" opacity="0.16" />
+      <ellipse cx="42" cy="228.5" rx="24" ry="1.9" fill="var(--ink)" opacity="0.12" />
+
+      <!-- Minimalist Gym Props on left floor (kettlebell + water bottle) -->
+      <g transform="translate(-168, 228)" opacity="0.62">
+        <path d="M -5 -13 C -5 -20, 5 -20, 5 -13" fill="none" stroke="var(--ink)" stroke-width="2.2" />
+        <circle cx="0" cy="-7" r="7" fill="var(--ink)" />
+        <rect x="-5" y="-1.5" width="10" height="1.5" fill="var(--ink)" />
+        <rect x="16" y="-17" width="6.5" height="17" rx="2" fill="var(--ink)" />
+        <rect x="17.5" y="-20" width="3.5" height="3" rx="0.8" fill="var(--ink)" />
+      </g>
+
+      <!-- ================= HANGING MUAY THAI HEAVY BAG (pivot at ceiling 42, 6!) ================= -->
+      <g transform="translate(42, 6)">
+        <rect x="-14" y="0" width="28" height="4" rx="1.5" fill="var(--ink)" opacity="0.72" />
+        <g class="bag-swing">
+          <!-- Steel chain + swivel ring + reinforced leather V-straps -->
+          <line x1="0" y1="4" x2="0" y2="38" stroke="var(--ink)" stroke-width="2.0" stroke-dasharray="4 2.5" />
+          <circle cx="0" cy="40" r="3.2" fill="none" stroke="var(--ink)" stroke-width="1.8" />
+          <line x1="0" y1="42" x2="-11" y2="59" stroke="var(--ink)" stroke-width="1.8" />
+          <line x1="0" y1="42" x2="11" y2="59" stroke="var(--ink)" stroke-width="1.8" />
+          <!-- Tall Heavy Muay Thai Banana Bag (left surface x=-16 => world +26!) -->
+          <rect x="-16" y="57" width="32" height="124" rx="10.5" fill="var(--ink)" />
+          <!-- Leather reinforcement bands, target stripe & specular highlight -->
+          <line x1="-15.5" y1="74" x2="15.5" y2="74" stroke="var(--paper)" stroke-width="1.3" opacity="0.52" />
+          <line x1="-15.5" y1="164" x2="15.5" y2="164" stroke="var(--paper)" stroke-width="1.3" opacity="0.52" />
+          <rect x="-10.5" y="80" width="3.0" height="76" rx="1.5" fill="var(--paper)" opacity="0.22" />
+          <line x1="-14.5" y1="118" x2="14.5" y2="118" stroke="var(--paper)" stroke-width="1.1" opacity="0.34" />
+        </g>
+      </g>
+
+      <!-- Chronophotographic Roundhouse Kick Motion Trails (70.0% - 71.2%) -->
+      <g class="mt-kick-arc">
+        <path d="M -32 204 Q 10 184 28 128" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" opacity="0.45" />
+        <path d="M -42 194 Q 0 174 20 124" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round" opacity="0.24" />
+        <path d="M -18 210 Q 18 192 34 134" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" opacity="0.18" />
+      </g>
+
+      <!-- Kinetic Impact Shockwaves on Upper Bag (26, 98) & Mid Bag (26, 128) -->
+      <g transform="translate(26, 98)">
+        <g class="mt-hit-upper">
+          <line x1="-2" y1="-8" x2="-11" y2="-15" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="-4" y1="0" x2="-16" y2="0" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+          <line x1="-2" y1="8" x2="-11" y2="15" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+        </g>
+      </g>
+      <g transform="translate(26, 128)">
+        <g class="mt-hit-mid">
+          <line x1="-2" y1="-10" x2="-14" y2="-19" stroke="var(--ink)" stroke-width="2.0" stroke-linecap="round" />
+          <line x1="-4" y1="0" x2="-19" y2="0" stroke="var(--ink)" stroke-width="2.0" stroke-linecap="round" />
+          <line x1="-2" y1="10" x2="-14" y2="19" stroke="var(--ink)" stroke-width="2.0" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- ================= 60FPS ARTICULATED ORTHODOX FIGHTER RIG =================
+           3D-accurate layering (shorts cleanly over both hip sockets!):
+             1. Far (Lead Left) Leg & Far (Lead Left) Arm (behind torso)
+             2. Near (Power Right) Leg (emerges naturally from inside Thai shorts!)
+             3. Sculpted Athletic Torso + Tailored Muay Thai Shorts Overlay + Tucked Head + Bowler
+             4. Near (Power Right) Arm + Detailed Boxing Glove (hairline black outline!)
+           ========================================================================== -->
+      <g class="mt-root">
+        <!-- 1A. FAR (LEAD LEFT) LEG at hip (+4, 143) -->
+        <g class="mt-bg-limb" transform="translate(4, 143)">
+          <g class="mt-front-thigh">
+            <use href="#mt-thigh-bg" />
+            <g transform="translate(0, 41)">
+              <g class="mt-front-shin">
+                <use href="#mt-shin-bg" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 1B. FAR (LEAD LEFT) ARM behind torso at lead shoulder (+7, -49) -->
+        <g transform="translate(0, 143)">
+          <g class="mt-torso-pivot">
+            <g class="mt-bg-limb" transform="translate(7, -49)">
+              <g class="mt-lead-upper">
+                <use href="#mt-upper-bg" />
+                <g transform="translate(0, 27)">
+                  <g class="mt-lead-fore">
+                    <use href="#mt-fore-bg" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 2. NEAR (FOREGROUND POWER RIGHT) LEG at hip (-4, 143) emerging naturally out of shorts! -->
+        <g transform="translate(-4, 143)">
+          <g class="mt-back-thigh">
+            <use href="#mt-thigh-fg" />
+            <g transform="translate(0, 41)">
+              <g class="mt-back-shin">
+                <use href="#mt-shin-fg" />
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- 3 & 4. UPPER BODY + MUAY THAI SHORTS OVERLAY + FOREGROUND POWER ARM -->
+        <g transform="translate(0, 143)">
+          <g class="mt-torso-pivot">
+            <!-- Athletic Upper Torso + Tailored Muay Thai Shorts covering both hip sockets cleanly! -->
+            <use href="#mt-fighter-upper" />
+            <use href="#mt-shorts-overlay" />
+
+            <!-- Tucked Fighter Head + Bowler Hat at neck (+3, -57) -->
+            <g transform="translate(3, -57)">
+              <g class="mt-head-pivot">
+                <g transform="translate(0, -78)"><use href="#head-profile" /></g>
+                <use href="#bowler" x="0" y="-23.5" />
+              </g>
+            </g>
+
+            <!-- 4. NEAR (FOREGROUND POWER RIGHT) ARM ON TOP OF TORSO with fine black outline! -->
+            <g transform="translate(-6, -49)">
+              <g class="mt-rear-upper">
+                <use href="#mt-upper-fg" />
+                <g transform="translate(0, 27)">
+                  <g class="mt-rear-fore">
+                    <use href="#mt-fore-fg" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===================================================================
+         ACT 8: SOLO FLOATING BOWLER HAT #4 (77.6% - 83.2%) -> (342, 54.5)
+         Glides gently onto the back of his head overlooking the sunset!
+         =================================================================== -->
+    <g class="act-8" transform="translate(420, 0)">
+      <ellipse class="float-hat-8-sh" cx="0" cy="228.5" rx="19" ry="2.1" fill="var(--ink)" />
+      <g transform="translate(0, 122)"><g class="float-hat-8-e2"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 113)"><g class="float-hat-8-e1"><use href="#bowler" /></g></g>
+      <g transform="translate(0, 104)"><g class="float-hat-8"><use href="#bowler" /></g></g>
+    </g>
+
+    <!-- ===================================================================
+         ACT 9: WATCHING THE SUNSET FROM BEHIND WITH HIS DOG (81.8% - 100%)
+         Gentleman + Dog seen strictly from behind overlooking the setting sun
+         =================================================================== -->
+    <g class="act-9">
+      <!-- ================= DISTANT HORIZON, SETTING SUN, CLOUDS & BIRDS ================= -->
+      <g clip-path="url(#sunsetClip)">
+        <!-- Setting Sun descending serenely with soft feathered atmospheric glow -->
+        <g transform="translate(512, 0)">
+          <g class="sunset-sun">
+            <circle cx="0" cy="0" r="88" fill="url(#sunGlow)" />
+            <circle cx="0" cy="0" r="40" fill="var(--ink)" opacity="0.96" />
+          </g>
+        </g>
+
+        <!-- Razor-thin dark atmospheric haze bands near the horizon slicing the setting sun -->
+        <rect x="444" y="168.5" width="136" height="1.7" fill="var(--bg)" opacity="0.62" />
+        <rect x="444" y="174.5" width="136" height="2.3" fill="var(--bg)" opacity="0.78" />
+        <rect x="444" y="180.5" width="136" height="3.1" fill="var(--bg)" opacity="0.92" />
+
+        <!-- Subtle drifting evening cirrus cloud wisps -->
+        <g class="sunset-cloud-1" opacity="0.18">
+          <path d="M 418 76 Q 452 71 492 75 Q 526 78 552 75" fill="none" stroke="var(--ink)" stroke-width="2.0" stroke-linecap="round" />
+          <path d="M 442 82 Q 478 80 518 82" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" />
+        </g>
+        <g class="sunset-cloud-2" opacity="0.15">
+          <path d="M 556 108 Q 596 104 644 108" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M 192 94 Q 238 89 282 94" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" />
+        </g>
+
+        <!-- Distant soaring seabirds gliding peacefully across dusk sky -->
+        <g class="sunset-birds" fill="none" stroke="var(--ink)" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M 548 76 Q 552 72 556 75 Q 560 72 564 76" stroke-width="1.35" />
+          <path d="M 578 64 Q 581.5 60.8 585 63.4 Q 588.5 60.8 592 64" stroke-width="1.15" />
+          <path d="M 526 94 Q 529 91.5 532 93.6 Q 535 91.5 538 94" stroke-width="1.05" />
+        </g>
+
+        <!-- Smoothly tapered distant coastal headlands (zero abrupt clip cutoffs!) -->
+        <path d="M 76 186 Q 134 166 196 175 Q 232 180 264 186 Z" fill="var(--ink)" opacity="0.13" />
+        <path d="M 608 186 Q 656 176 704 168 Q 742 167 772 186 Z" fill="var(--ink)" opacity="0.13" />
+      </g>
+
+      <!-- Crisp distant ocean horizon line -->
+      <line x1="64" y1="186" x2="776" y2="186" stroke="var(--ink)" stroke-width="1" opacity="0.34" />
+
+      <!-- Shimmering sun-path reflections gently rippling on the sea below x=512 -->
+      <g transform="translate(512, 0)">
+        <g transform="translate(0, 191)"><rect class="water-glint-a" x="-34" y="-0.9" width="68" height="1.8" rx="0.9" fill="var(--ink)" /></g>
+        <g transform="translate(-3, 196.5)"><rect class="water-glint-b" x="-26" y="-0.85" width="52" height="1.7" rx="0.85" fill="var(--ink)" /></g>
+        <g transform="translate(4, 202)"><rect class="water-glint-a" x="-21" y="-0.8" width="42" height="1.6" rx="0.8" fill="var(--ink)" /></g>
+        <g transform="translate(-2, 207.5)"><rect class="water-glint-b" x="-16" y="-0.75" width="32" height="1.5" rx="0.75" fill="var(--ink)" /></g>
+        <g transform="translate(2, 213)"><rect class="water-glint-a" x="-11" y="-0.7" width="22" height="1.4" rx="0.7" fill="var(--ink)" /></g>
+        <g transform="translate(-1, 218.5)"><rect class="water-glint-b" x="-7" y="-0.65" width="14" height="1.3" rx="0.65" fill="var(--ink)" /></g>
+      </g>
+
+      <!-- Subtle evening grass tufts on foreground overlook edge swaying in sea breeze -->
+      <g transform="translate(132, 228)" opacity="0.42">
+        <g class="sunset-grass">
+          <path d="M 0 0 Q -2 -8 -5 -13 M 2 0 Q 2 -10 5 -15 M -2 0 Q -5 -6 -8 -9" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" />
+        </g>
+      </g>
+      <g transform="translate(708, 228)" opacity="0.42">
+        <g class="sunset-grass">
+          <path d="M 0 0 Q -1 -8 -4 -12 M 3 0 Q 4 -9 7 -13" fill="none" stroke="var(--ink)" stroke-width="1.2" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Foreground ground shadows under man & dog -->
+      <ellipse cx="342" cy="228.5" rx="22" ry="2.2" fill="var(--ink)" opacity="0.16" />
+      <ellipse cx="390" cy="228.5" rx="15" ry="1.8" fill="var(--ink)" opacity="0.15" />
+
+      <!-- ================= GENTLEMAN SEEN STRICTLY FROM BEHIND at x=342 ================= -->
+      <g transform="translate(342, 0)">
+        <!-- Classic walking cane tucked calmly behind his back (subtle diagonal angle!) -->
+        <line x1="-29" y1="139" x2="29" y2="124" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+        <path d="M 29 124 C 34 122.5, 36 127.5, 31 129.5" fill="none" stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round" />
+
+        <!-- Tailored trousers & compact back-view heels -->
+        <path d="M -9.2 170 L -2.4 170 L -3.6 224 L -8.8 224 Z" fill="var(--ink)" />
+        <rect x="-9.6" y="223.5" width="6.8" height="4.5" rx="2" fill="var(--ink)" />
+        <path d="M 2.4 170 L 9.2 170 L 8.8 224 L 3.6 224 Z" fill="var(--ink)" />
+        <rect x="2.8" y="223.5" width="6.8" height="4.5" rx="2" fill="var(--ink)" />
+
+        <!-- Sleek Knee-Length Tailored Overcoat seen from behind (smooth rounded shoulders!) -->
+        <path d="M -18.5 92 C -17.5 84, -10 81.5, 0 81.5 C 10 81.5, 17.5 84, 18.5 92 C 20.5 106, 20.5 119, 17 129 L 17.5 174 L -17.5 174 L -17 129 C -20.5 119, -20.5 106, -18.5 92 Z" fill="var(--ink)" />
+
+        <!-- Unmistakable subtle back-of-overcoat tailoring hairlines (back collar, spine seam, subtle short hem vent!) -->
+        <path d="M -8.5 83 Q 0 87.5 8.5 83" fill="none" stroke="var(--paper)" stroke-width="1.25" opacity="0.72" stroke-linecap="round" />
+        <line x1="0" y1="86.5" x2="0" y2="124" stroke="var(--paper)" stroke-width="0.8" opacity="0.26" />
+        <line x1="0" y1="158" x2="0" y2="174.5" stroke="var(--paper)" stroke-width="0.85" opacity="0.58" />
+
+        <!-- Left sleeve folding seamlessly behind his lower back holding the cane (fine inner crease!) -->
+        <path d="M -12.5 94 C -14.5 107, -14.5 117, -11.5 123 C -8 128, -2 129.5, 2.5 129.2" fill="none" stroke="var(--paper)" stroke-width="1.15" opacity="0.78" stroke-linecap="round" />
+        <path d="M -17 128 C -12.5 133.5, -5 134.5, 2.5 134.2" fill="none" stroke="var(--paper)" stroke-width="1.15" opacity="0.78" stroke-linecap="round" />
+
+        <!-- Right arm state A: Clasped peacefully behind his lower back meeting left hand -->
+        <g class="sunset-arm-rest">
+          <path d="M 12.5 94 C 14.5 107, 14.5 117, 11.5 123 C 8 128, 2 129.5, -1.5 129.2" fill="none" stroke="var(--paper)" stroke-width="1.15" opacity="0.78" stroke-linecap="round" />
+          <path d="M 17 128 C 12.5 133.5, 5 134.5, -1.5 134.2" fill="none" stroke="var(--paper)" stroke-width="1.15" opacity="0.78" stroke-linecap="round" />
+          <line x1="0" y1="129.2" x2="0" y2="134.2" stroke="var(--paper)" stroke-width="1.05" opacity="0.75" />
+        </g>
+
+        <!-- Right arm state B: Quiet poetic bowler-brim salute toward the setting sun -->
+        <g transform="translate(15, 90)">
+          <g class="sunset-arm-sal">
+            <path class="mt-ink-fg" d="M -1 -2 C 13 6, 17 -10, 1.5 -32.5 C -0.5 -35, -3.5 -32.5, -2 -29.5 C 9 -13, 8 -2, -2 -6 Z" />
+            <circle cx="0" cy="-32.5" r="2.6" class="mt-ink-fg" />
+          </g>
+        </g>
+
+        <!-- Clean Back-of-Head (NO front-facing ears!) + Iconic Black Bowler Hat centered at (0, 54.5) -->
+        <g transform="translate(0, 76)">
+          <g class="sunset-head-tilt">
+            <rect x="-3.5" y="-4" width="7.0" height="12" rx="2" fill="var(--ink)" />
+            <ellipse cx="0" cy="-13" rx="6.6" ry="9.8" fill="var(--ink)" />
+            <use href="#bowler" x="0" y="-21.5" />
+          </g>
+        </g>
+      </g>
+
+      <!-- ================= HIS REAL DOG SITTING BESIDE HIM LOOKING AT SUNSET (x=390) ================= -->
+      <!-- 3/4 rear view matching Act 5's terrier/hound silhouette (rounded perky dog ear, NOT cat!) -->
+      <g transform="translate(390, 228)">
+        <!-- Gently wagging dog tail curving softly behind him -->
+        <g transform="translate(-8, -5)">
+          <g class="sunset-dog-tail">
+            <path d="M 0 0 C -7 -2, -12 -7, -12 -13" fill="none" stroke="var(--ink)" stroke-width="3.0" stroke-linecap="round" />
+          </g>
+        </g>
+        <!-- Seated dog body angled 3/4 toward the sunset -->
+        <path d="M -10 0 C -11 -11, -7 -21, 0 -22 C 6.5 -21, 10 -12, 11 0 Z" fill="var(--ink)" />
+        <!-- Dog head turned gently toward the setting sun (rounded muzzle hint + Act 5 dog ears!) -->
+        <path d="M -5.5 -22 C -6.5 -29, -2 -34, 4.5 -33 C 9 -32, 11.5 -29.5, 13.5 -28.5 C 14.8 -27.8, 14.5 -25.2, 12.2 -24.8 L 7.5 -24.2 C 5.8 -22.2, 2.5 -21, -2 -21.2 Z" fill="var(--ink)" />
+        <!-- Soft rounded dog ear folding slightly back like Act 5 (NOT sharp cat triangle!) -->
+        <path d="M 2.5 -32.2 C -1.5 -39.2, -5.8 -37.2, -3.5 -29.2 Z" fill="var(--ink)" />
+        <path d="M 6.2 -32.5 C 7.5 -37.5, 10.5 -36.5, 9.0 -30.8 Z" fill="var(--ink)" opacity="0.88" />
+        <!-- Crisp collar line across neck -->
+        <path d="M -5.4 -21.5 Q 1 -19.8 6.8 -21.8" fill="none" stroke="var(--paper)" stroke-width="1.5" stroke-linecap="round" />
       </g>
     </g>
   </g>
